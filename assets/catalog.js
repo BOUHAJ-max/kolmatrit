@@ -143,6 +143,15 @@ window.CATALOG = [
   "price2": 549,
   "cat": "winter",
   "badge": "جوج بـ 549"
+ },
+ {
+  "slug": "machine-laver-pliable",
+  "name": "غسالة صغيرة محمولة كتطوى — للتقاشر وحوايج البيبي",
+  "img": "ml-hero",
+  "price": 249,
+  "price2": 449,
+  "cat": "home",
+  "badge": "جوج بـ 449"
  }
 ];
 window.CATS = [["kitchen", "المطبخ"], ["home", "الدار والتنظيم"], ["comfort", "الراحة والصحة"], ["kids", "هدايا ودراري"], ["tech", "إلكترونيات"], ["winter", "الشتا والمطر"]];

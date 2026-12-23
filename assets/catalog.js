@@ -62,6 +62,42 @@ window.CATALOG = [
   "price2": 629,
   "cat": "tech",
   "badge": "جوج بـ 629"
+ },
+ {
+  "slug": "chaise-priere",
+  "name": "كرسي الجلوس فالصلاة — مريح وخفيف",
+  "img": "bp-hero",
+  "price": 199,
+  "price2": 349,
+  "cat": "comfort",
+  "badge": "جوج بـ 349"
+ },
+ {
+  "slug": "porte-manteau",
+  "name": "حامل الحوايج مع رف الصبابط 5 طبقات",
+  "img": "pm-hero",
+  "price": 249,
+  "price2": 449,
+  "cat": "home",
+  "badge": "جوج بـ 449"
+ },
+ {
+  "slug": "chargeur-3en1",
+  "name": "شاحن لاسلكي 3 في 1 كيتطوى",
+  "img": "wc-hero",
+  "price": 199,
+  "price2": 349,
+  "cat": "tech",
+  "badge": "جوج بـ 349"
+ },
+ {
+  "slug": "fauteuil-gonflable",
+  "name": "كرسي استرخاء كيتنفخ مع مسند الرجلين",
+  "img": "sf-hero",
+  "price": 349,
+  "price2": 649,
+  "cat": "home",
+  "badge": "جوج بـ 649"
  }
 ];
 window.CATS = [["kitchen", "المطبخ"], ["home", "الدار والتنظيم"], ["comfort", "الراحة والصحة"], ["kids", "هدايا ودراري"], ["tech", "إلكترونيات"], ["winter", "الشتا والمطر"]];

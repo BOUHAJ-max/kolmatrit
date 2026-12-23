@@ -1,0 +1,864 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive,nosnippet,noimageindex">
+<meta name="googlebot" content="noindex,nofollow">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#ffffff">
+<title>ÉLORA — مجموعة المسك | 7 عطور مسك فاخرة</title>
+<meta name="description" content="مجموعة مسك ÉLORA: سبعة عطور فاخرة، العطر بـ 69 درهماً، باقة 4 عطور بـ 149، والمجموعة الكاملة بـ 199 درهماً.">
+<meta property="og:title" content="ÉLORA — مجموعة المسك">
+<meta property="og:description" content="سبعة عطور مسك فاخرة — المجموعة الكاملة بـ 199 درهماً.">
+<meta property="og:image" content="https://kolmatrit.com/elora/media/og.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" href="media/logo.webp">
+<link rel="preload" href="fonts/plex-400.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="fonts/amiri-700.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" as="image" href="media/ward.webp">
+<!--
+  ÉLORA landing page — standalone, no build step.
+  Orders -> Google Sheet: orders go to the ELORA sheet via CONFIG.sheetUrl below
+  (setup steps in /elora/SHEET-SETUP.md). Until then, orders are sent through WhatsApp.
+-->
+<style>
+@font-face{font-family:"Plex";src:url(fonts/plex-400.woff) format("woff");font-weight:400;font-display:swap}
+@font-face{font-family:"Plex";src:url(fonts/plex-500.woff) format("woff");font-weight:500;font-display:swap}
+@font-face{font-family:"Plex";src:url(fonts/plex-700.woff) format("woff");font-weight:700 800;font-display:swap}
+@font-face{font-family:"AmiriL";src:url(fonts/amiri-700.woff) format("woff");font-weight:400 700;font-display:swap}
+@font-face{font-family:"Playfair";src:url(fonts/playfair.woff) format("woff");font-weight:400 900;font-display:swap}
+:root{
+  --bg:#ffffff;--bg2:#faf7f5;--ink:#1f1b1a;--mute:#6f6763;--line:#ece5e0;--accent:#b07d57;--accent2:#d79aaa;
+  --buy:#12a150;--buy2:#0d8a43;--wa:#1faa59;--err:#dc2626;
+  --c:#f07aa0;--c2:#ffd6e2;--t:color-mix(in srgb,var(--c) 14%,#fff);
+  --r:22px;--sh:0 18px 50px rgba(60,40,30,.10);--sh2:0 6px 18px rgba(60,40,30,.08);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Plex",system-ui,sans-serif;line-height:1.8;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+.wrap{width:min(1160px,100% - 36px);margin-inline:auto}
+.serif{font-family:"AmiriL",serif}
+.latin{font-family:"Playfair",serif;letter-spacing:.2em;text-transform:uppercase}
+.gold-text{background:linear-gradient(100deg,var(--accent) 0%,#d6a77c 35%,var(--accent2) 70%,var(--accent) 100%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sheen 8s linear infinite}
+@keyframes sheen{to{background-position:-200% 0}}
+svg.i{width:1.15em;height:1.15em;flex:none}
+
+#fx{position:fixed;inset:0;pointer-events:none;z-index:0}
+.aura{position:fixed;inset:-10%;z-index:0;pointer-events:none;background:
+  radial-gradient(38% 30% at 80% 12%,color-mix(in srgb,var(--c) 10%,transparent),transparent 70%),
+  radial-gradient(30% 26% at 12% 85%,rgba(215,154,170,.08),transparent 70%);transition:background .9s}
+main,header,footer{position:relative;z-index:1}
+
+header{position:sticky;top:0;z-index:30;backdrop-filter:saturate(1.6) blur(14px);-webkit-backdrop-filter:saturate(1.6) blur(14px);background:rgba(255,255,255,.82);border-bottom:1px solid var(--line)}
+.hbar{display:flex;align-items:center;justify-content:space-between;height:66px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand img{width:42px;height:42px;border-radius:50%;box-shadow:0 0 0 1px var(--line),var(--sh2)}
+.brand b{font-family:"Playfair",serif;letter-spacing:.26em;font-size:18px;font-weight:600}
+.cart-btn{position:relative;display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:#fff;color:var(--ink);padding:9px 16px;border-radius:999px;box-shadow:var(--sh2)}
+.cart-btn .n{position:absolute;top:-7px;left:-7px;min-width:22px;height:22px;border-radius:11px;background:var(--buy);color:#fff;font-weight:700;font-size:12px;display:grid;place-items:center;transform:scale(0);transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.cart-btn .n.on{transform:scale(1)}
+.cart-btn.bump{animation:bump .5s}
+@keyframes bump{30%{transform:scale(1.12)}}
+
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;border:0;border-radius:14px;padding:16px 26px;font-weight:700;font-size:17px;text-decoration:none;overflow:hidden;transition:transform .2s,box-shadow .2s,background .2s}
+.btn:active{transform:scale(.97)}
+.btn-gold{color:#fff;background:var(--buy);box-shadow:0 10px 24px rgba(18,161,80,.28)}
+.btn-gold:hover{background:var(--buy2)}
+.btn-gold::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.35) 50%,transparent 65%);transform:translateX(120%);animation:glint 4s ease-in-out infinite}
+@keyframes glint{0%,65%{transform:translateX(120%)}100%{transform:translateX(-120%)}}
+.btn-ghost{color:var(--ink);background:#fff;border:1.5px solid var(--ink)}
+.btn-ghost:hover{background:var(--ink);color:#fff}
+.btn-line{color:var(--buy2);background:#fff;border:1.5px solid var(--buy)}
+.btn-line:hover{background:#effaf3}
+.btn-wa{color:#fff;background:var(--wa);box-shadow:0 10px 24px rgba(31,170,89,.25)}
+
+.hero{padding:30px 0 40px;background:
+  radial-gradient(28% 34% at 8% 20%,rgba(240,122,160,.10),transparent 70%),
+  radial-gradient(24% 30% at 92% 70%,rgba(25,184,192,.09),transparent 70%),
+  radial-gradient(26% 30% at 60% 100%,rgba(212,181,46,.08),transparent 70%)}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border:1px solid var(--line);border-radius:999px;color:var(--accent);font-size:14px;background:#fff;box-shadow:var(--sh2)}
+.hero h1{font-family:"AmiriL",serif;font-weight:700;font-size:clamp(42px,7vw,80px);line-height:1.15;margin:18px 0 10px;color:var(--ink)}
+.hero p.lead{color:var(--mute);font-size:clamp(17px,2.2vw,20px);max-width:34em;margin:0 0 22px}
+.price-tag{display:flex;align-items:flex-end;gap:12px;margin:6px 0 24px}
+.price-tag .num{font-family:"Playfair",serif;font-weight:700;font-size:76px;line-height:.9}
+.price-tag .cur{font-family:"AmiriL",serif;font-size:28px;color:var(--accent)}
+.price-tag small{color:var(--mute);font-size:14.5px;margin-bottom:8px;line-height:1.5;text-align:right}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px}
+.assure{display:flex;flex-wrap:wrap;gap:18px;margin-top:22px;color:var(--mute);font-size:14.5px}
+.assure span{display:inline-flex;align-items:center;gap:7px}
+.assure svg{color:var(--buy)}
+.phone{position:relative;justify-self:center;width:min(330px,80vw);aspect-ratio:9/16;border-radius:40px;padding:9px;background:#16120f;box-shadow:0 40px 80px rgba(60,40,30,.25),0 0 0 1px rgba(0,0,0,.08),0 0 90px color-mix(in srgb,var(--c) 28%,transparent);transform:perspective(1200px) rotateY(-8deg) rotateX(3deg);transition:transform .6s,box-shadow .8s}
+.phone video{width:100%;height:100%;object-fit:cover;border-radius:31px;background:#000}
+.phone .snd{position:absolute;bottom:22px;left:22px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(0,0,0,.45);color:#fff;display:grid;place-items:center}
+.float-b{position:absolute;width:120px;filter:drop-shadow(0 22px 24px rgba(60,40,30,.25));animation:bob 6s ease-in-out infinite}
+.float-b.a{top:-10px;right:-60px;width:110px;animation-delay:-2s}
+.float-b.b{bottom:40px;left:-70px;width:130px}
+@keyframes bob{50%{transform:translateY(-16px) rotate(-4deg)}}
+
+.marq{border-block:1px solid var(--line);overflow:hidden;padding:14px 0;background:var(--bg2)}
+.marq .track{display:flex;gap:46px;width:max-content;animation:marq 34s linear infinite;font-family:"AmiriL",serif;font-size:24px;color:var(--ink)}
+.marq .track span{display:inline-flex;align-items:center;gap:46px}
+.marq .track i{width:9px;height:9px;border-radius:50%;display:inline-block}
+@keyframes marq{to{transform:translateX(50%)}}
+
+section{padding:84px 0}
+section.alt{background:var(--bg2)}
+.head{text-align:center;max-width:720px;margin:0 auto 34px}
+.head .k{color:var(--accent);font-size:12.5px}
+.head h2{font-family:"AmiriL",serif;font-size:clamp(32px,5vw,52px);line-height:1.25;margin:6px 0 10px}
+.head p{color:var(--mute);margin:0}
+
+.orbit{position:relative;height:min(118vw,620px);user-select:none;touch-action:pan-y;cursor:grab;perspective:1400px;border-radius:32px;background:radial-gradient(55% 55% at 50% 55%,var(--t),#fff 75%);transition:background .8s}
+.orbit:active{cursor:grabbing}
+.orbit .floor{position:absolute;left:50%;bottom:13%;width:min(760px,92%);height:70px;transform:translateX(-50%);background:radial-gradient(50% 50% at 50% 50%,rgba(60,40,30,.16),transparent 70%);filter:blur(10px)}
+.orbit .ring{position:absolute;left:50%;bottom:17%;width:min(760px,90%);height:90px;transform:translateX(-50%) rotateX(74deg);border-radius:50%;border:1.5px solid color-mix(in srgb,var(--c) 45%,#fff);transition:border-color .8s}
+.orbit .item{position:absolute;left:50%;bottom:18%;width:min(46vw,300px);margin-left:calc(min(46vw,300px)/-2);will-change:transform,filter,opacity;transform-origin:50% 100%}
+.orbit .item img{width:100%;pointer-events:none;filter:drop-shadow(0 26px 24px rgba(60,40,30,.22))}
+.orbit .item .refl{position:absolute;top:100%;left:0;width:100%;transform:scaleY(-1);opacity:.13;-webkit-mask-image:linear-gradient(to top,rgba(0,0,0,.9),transparent 40%);mask-image:linear-gradient(to top,rgba(0,0,0,.9),transparent 40%);filter:blur(1.5px)}
+.orbit .halo{position:absolute;left:50%;bottom:28%;width:min(70vw,460px);aspect-ratio:1;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--c) 30%,transparent) 0%,transparent 62%);filter:blur(14px);transition:background .8s;pointer-events:none}
+.orbit .rays{display:none}
+.orbit .hint{position:absolute;bottom:3%;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:8px;color:var(--mute);font-size:13px}
+.nav-arrow{position:absolute;top:44%;z-index:5;width:52px;height:52px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--ink);display:grid;place-items:center;box-shadow:var(--sh2)}
+.nav-arrow.prev{right:2%}.nav-arrow.next{left:2%}
+.dots{display:flex;justify-content:center;gap:12px;margin-top:14px}
+.dots button{width:14px;height:14px;border-radius:50%;border:3px solid #fff;background:var(--dc);box-shadow:0 0 0 1px var(--line);opacity:.55;transition:all .35s;padding:0}
+.dots button.on{opacity:1;transform:scale(1.35);box-shadow:0 0 0 2px var(--dc)}
+
+.pinfo{display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center;max-width:820px;margin:22px auto 0;padding:24px 26px;border-radius:var(--r);background:#fff;border:1px solid var(--line);box-shadow:var(--sh);border-top:4px solid var(--c);transition:border-color .6s}
+.pinfo h3{margin:0;font-family:"AmiriL",serif;font-size:40px;line-height:1.15}
+.pinfo .en{font-size:12px;color:var(--mute)}
+.pinfo .mood{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.pinfo .mood span{padding:4px 12px;border-radius:999px;font-size:13.5px;color:color-mix(in srgb,var(--c) 70%,#222);background:var(--t)}
+.pinfo p{color:var(--mute);margin:10px 0 0}
+.pinfo .act{display:flex;flex-direction:column;gap:10px;min-width:210px}
+.pinfo .pp{font-family:"Playfair",serif;font-weight:700;font-size:36px;text-align:center}
+.pinfo .pp small{font-family:"AmiriL",serif;font-size:18px;color:var(--accent);font-weight:400}
+.swap{animation:swapin .55s cubic-bezier(.2,.8,.2,1)}
+@keyframes swapin{from{opacity:0;transform:translateY(12px);filter:blur(6px)}}
+
+.moods{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.mood-card{position:relative;padding:22px 18px;border-radius:var(--r);border:1px solid var(--line);background:#fff;text-align:right;color:var(--ink);overflow:hidden;transition:transform .3s,box-shadow .3s;box-shadow:var(--sh2)}
+.mood-card:hover{transform:translateY(-4px);box-shadow:var(--sh)}
+.mood-card b{display:block;font-family:"AmiriL",serif;font-size:24px;position:relative}
+.mood-card span{color:var(--mute);font-size:14px;position:relative}
+.mood-card .sw{position:absolute;inset:auto -30px -30px auto;width:120px;height:120px;border-radius:50%;filter:blur(14px);opacity:.35}
+.mood-result{margin-top:16px;text-align:center;color:var(--accent);min-height:1.8em}
+
+.story{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.shot{position:relative;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);background:#fff;aspect-ratio:4/5;display:grid;place-items:center;box-shadow:var(--sh2)}
+.shot img{width:86%;transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.shot:hover img{transform:scale(1.06) rotate(-1deg)}
+.shot figcaption{position:absolute;bottom:0;inset-inline:0;padding:14px 18px;background:linear-gradient(transparent,rgba(255,255,255,.95) 55%);font-family:"AmiriL",serif;font-size:21px}
+
+.feats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:22px}
+.feat{padding:22px;border-radius:var(--r);border:1px solid var(--line);background:#fff}
+.feat svg{width:34px;height:34px;color:var(--accent)}
+.feat b{display:block;margin:10px 0 4px;font-size:18px}
+.feat span{color:var(--mute);font-size:14.5px}
+
+.bundles{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:stretch}
+.bundle{position:relative;display:flex;flex-direction:column;padding:26px;border-radius:26px;border:1px solid var(--line);background:#fff;text-align:center;box-shadow:var(--sh2)}
+.bundle.star{border:2px solid var(--buy);box-shadow:var(--sh)}
+.bundle .tag{position:absolute;top:-14px;left:50%;transform:translateX(-50%);padding:5px 14px;border-radius:999px;background:var(--ink);color:#fff;font-weight:700;font-size:13px;white-space:nowrap}
+.bundle.star .tag{background:var(--buy)}
+.bundle h3{font-family:"AmiriL",serif;font-size:30px;margin:6px 0 2px}
+.bundle .cnt{color:var(--mute)}
+.bundle .stack{display:flex;justify-content:center;height:120px;margin:16px 0}
+.bundle .stack img{width:70px;margin-inline:-14px;filter:drop-shadow(0 10px 10px rgba(60,40,30,.2));transition:transform .4s}
+.bundle:hover .stack img{transform:translateY(-6px)}
+.bundle .bp{font-family:"Playfair",serif;font-weight:700;font-size:46px;margin:auto 0 4px}
+.bundle .bp small{font-family:"AmiriL",serif;font-size:20px;color:var(--accent);font-weight:400}
+.bundle .per{color:var(--mute);font-size:14px;margin-bottom:16px}
+
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:s}
+.step{padding:24px;border-radius:var(--r);border:1px solid var(--line);background:#fff}
+.step::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--t);color:var(--ink);font-family:"Playfair",serif;font-weight:700;font-size:20px;margin-bottom:12px}
+.step b{font-size:18px}.step p{color:var(--mute);margin:4px 0 0;font-size:15px}
+
+.order{display:grid;grid-template-columns:1.1fr .9fr;gap:22px;align-items:start}
+.card{padding:26px;border-radius:26px;border:1px solid var(--line);background:#fff;box-shadow:var(--sh)}
+.card h3{font-family:"AmiriL",serif;font-size:30px;margin:0 0 14px}
+.f{display:grid;gap:6px;margin-bottom:14px}
+.f label{font-size:14.5px;font-weight:500;color:var(--ink)}
+.f input,.f textarea,.f select{width:100%;padding:15px 16px;border-radius:12px;border:1.5px solid #e2dbd6;background:#fff;color:var(--ink);font:inherit;font-size:16px;outline:none;transition:border-color .2s,box-shadow .2s}
+.f input:focus,.f textarea:focus{border-color:var(--buy);box-shadow:0 0 0 4px rgba(18,161,80,.12)}
+.f .err{color:var(--err);font-size:13px;min-height:1em;font-weight:500}
+.f input[aria-invalid=true],.f textarea[aria-invalid=true]{border-color:var(--err);background:#fff5f5}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.hp{position:absolute;left:-9999px;opacity:0}
+.sum-item{display:grid;grid-template-columns:56px 1fr auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px dashed var(--line)}
+.sum-item img{width:56px;height:56px;object-fit:contain}
+.sum-item b{font-family:"AmiriL",serif;font-size:20px}
+.qty{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.qty button{width:34px;height:34px;border:0;background:transparent;color:var(--ink);font-size:18px}
+.qty span{min-width:26px;text-align:center;font-weight:700}
+.total{display:flex;justify-content:space-between;align-items:center;margin-top:16px;font-size:18px}
+.total b{font-family:"Playfair",serif;font-weight:700;font-size:32px;color:var(--ink)}
+.empty{color:var(--mute);text-align:center;padding:18px 0}
+.quick{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;justify-content:center}
+.quick button{display:flex;align-items:center;gap:6px;padding:6px 12px 6px 8px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);font-size:14px}
+.quick i{width:12px;height:12px;border-radius:50%;display:inline-block}
+.note{display:flex;gap:10px;align-items:flex-start;color:var(--mute);font-size:14.5px;margin-top:14px}
+.note svg{color:var(--buy);margin-top:4px}
+
+.faq{max-width:780px;margin:auto}
+.faq details{border:1px solid var(--line);border-radius:16px;background:#fff;margin-bottom:10px;padding:4px 18px}
+.faq summary{cursor:pointer;list-style:none;padding:14px 0;font-weight:700;font-size:17px;display:flex;justify-content:space-between;align-items:center}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary svg{transition:transform .3s;color:var(--accent)}
+.faq details[open] summary svg{transform:rotate(45deg)}
+.faq p{color:var(--mute);margin:0 0 14px}
+
+footer{padding:40px 0 120px;text-align:center;color:var(--mute);border-top:1px solid var(--line);background:var(--bg2)}
+footer img{width:110px;margin:0 auto 12px;border-radius:50%;box-shadow:var(--sh)}
+
+.scrim{position:fixed;inset:0;background:rgba(31,27,26,.35);z-index:60;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .3s,visibility .3s}
+.scrim.on{opacity:1;visibility:visible;pointer-events:auto}
+.drawer{position:fixed;top:0;bottom:0;left:0;width:min(420px,92vw);z-index:61;background:#fff;box-shadow:20px 0 60px rgba(0,0,0,.12);transform:translateX(-105%);visibility:hidden;transition:transform .45s cubic-bezier(.2,.8,.2,1),visibility .45s;display:flex;flex-direction:column;padding:20px}
+.drawer.on{transform:none;visibility:visible}
+.drawer .dh{display:flex;justify-content:space-between;align-items:center}
+.drawer .dh h3{font-family:"AmiriL",serif;font-size:28px;margin:0}
+.x{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--ink);display:grid;place-items:center}
+.drawer .list{flex:1;overflow:auto;margin:10px 0}
+
+.sticky{position:fixed;bottom:0;inset-inline:0;z-index:40;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.95);border-top:1px solid var(--line);box-shadow:0 -8px 24px rgba(0,0,0,.06);display:none;gap:10px;align-items:center;transform:translateY(110%);transition:transform .4s}
+.sticky.on{transform:none}
+.sticky .sp{font-family:"Playfair",serif;font-weight:700;font-size:24px;white-space:nowrap}
+.sticky .sp small{font-family:"AmiriL",serif;font-size:14px;color:var(--accent);font-weight:400}
+.sticky .btn{flex:1;padding:14px 16px;font-size:16px}
+.wa-fab{position:fixed;left:18px;bottom:24px;z-index:41;width:60px;height:60px;border-radius:50%;background:var(--wa);color:#fff;display:grid;place-items:center;box-shadow:0 12px 26px rgba(31,170,89,.35)}
+.wa-fab::before{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--wa);animation:ping 2.4s infinite}
+@keyframes ping{to{transform:scale(1.6);opacity:0}}
+.wa-fab svg{width:32px;height:32px}
+
+.modal{position:fixed;inset:0;z-index:70;display:grid;place-items:center;padding:18px;background:rgba(31,27,26,.4);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .35s,visibility .35s}
+.modal.on{opacity:1;visibility:visible;pointer-events:auto}
+.modal .card{max-width:460px;width:100%;text-align:center;transform:scale(.92);transition:transform .45s cubic-bezier(.3,1.5,.5,1)}
+.modal.on .card{transform:none}
+.check{width:84px;height:84px;margin:0 auto 10px;border-radius:50%;display:grid;place-items:center;background:var(--buy);color:#fff;box-shadow:0 12px 30px rgba(18,161,80,.3)}
+.check svg{width:44px;height:44px;stroke-dasharray:40;stroke-dashoffset:40;animation:draw .7s .25s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+
+.toast{position:fixed;top:80px;left:50%;transform:translate(-50%,-20px);z-index:80;visibility:hidden;padding:11px 18px;border-radius:999px;background:#fff;border:1px solid var(--line);color:var(--ink);display:flex;align-items:center;gap:10px;white-space:nowrap;max-width:92vw;opacity:0;pointer-events:none;transition:all .35s;box-shadow:var(--sh)}
+.toast.on{opacity:1;visibility:visible;transform:translate(-50%,0)}
+.toast.bad{border-color:var(--err);color:var(--err)}
+.toast img{width:28px;height:28px;object-fit:contain}
+
+.pk-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.pk{position:relative;border:2px solid var(--line);background:#fff;border-radius:14px;padding:8px 4px;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12.5px;color:var(--ink);transition:all .2s}
+.pk img{width:56px;height:62px;object-fit:contain}
+.pk.on{border-color:var(--buy);background:#effaf3;box-shadow:0 0 0 3px rgba(18,161,80,.15)}
+.pk.on::after{content:"";position:absolute;top:6px;left:6px;width:18px;height:18px;border-radius:50%;background:var(--buy) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/12px no-repeat}
+.btn[disabled]{opacity:.45;pointer-events:none}
+.deal{margin-top:12px;padding:10px 12px;border-radius:12px;background:#effaf3;color:var(--buy2);font-size:14.5px}
+.nudge{margin-top:8px;padding:10px 12px;border-radius:12px;background:var(--bg2);border:1px dashed var(--accent);color:var(--ink);font-size:14.5px}
+.fly{position:fixed;z-index:90;width:90px;pointer-events:none;transition:transform .8s cubic-bezier(.5,-.3,.6,1),opacity .8s;filter:drop-shadow(0 10px 14px rgba(0,0,0,.2))}
+
+.rv{opacity:0;transform:translateY(28px);transition:opacity .9s,transform .9s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+@media (max-width:900px){
+  .hero-grid{grid-template-columns:1fr;text-align:center}
+  .hero .price-tag,.cta-row,.assure{justify-content:center}
+  .hero p.lead{margin-inline:auto}
+  .phone{transform:none;width:min(300px,78vw)}
+  .float-b{display:none}
+  .moods{grid-template-columns:1fr 1fr}
+  .story,.bundles,.steps{grid-template-columns:1fr}
+  .feats{grid-template-columns:1fr 1fr}
+  .order{grid-template-columns:1fr}
+  .order .sumcard{order:-1}
+  .pinfo{grid-template-columns:1fr;text-align:center}
+  .pinfo .mood{justify-content:center}
+  .pinfo .act{min-width:0}
+  .sticky{display:flex}
+  .wa-fab{bottom:92px}
+  section{padding:64px 0}
+  .nav-arrow{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="aura" id="aura"></div>
+<canvas id="fx"></canvas>
+
+<!-- SVG sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-bag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 10V7a3 3 0 0 1 6 0v3"/></symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.2a9.7 9.7 0 0 0-8.4 14.6L2.3 21.7l5-1.3A9.7 9.7 0 1 0 12 2.2zm0 17.7a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 19.9zm4.4-6c-.2-.1-1.4-.7-1.7-.8s-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.6.3 2.7 2.7 0 0 0-.8 2c0 1.2.9 2.3 1 2.5s1.7 2.6 4.2 3.7c1.6.7 2.2.7 3 .6.5-.1 1.4-.6 1.6-1.1s.2-1 .1-1.1-.2-.2-.4-.3z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></symbol>
+  <symbol id="i-gift" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 1 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 1 1 0 5"/></symbol>
+  <symbol id="i-drop" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/><path d="M9.5 15a2.5 2.5 0 0 0 2.5 2.5"/></symbol>
+  <symbol id="i-gem" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12l3 6-9 12L3 9z"/><path d="M3 9h18M9 3l3 18 3-18"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8z"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-l" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></symbol>
+  <symbol id="i-r" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></symbol>
+  <symbol id="i-hand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M8 8l-4 4 4 4M16 8l4 4-4 4"/></symbol>
+  <symbol id="i-vol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></symbol>
+  <symbol id="i-mute" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 9l5 6M22 9l-5 6"/></symbol>
+</svg>
+
+<header>
+  <div class="wrap hbar">
+    <a class="brand" href="#top"><img src="media/logo.webp" alt="ÉLORA"><b>ÉLORA</b></a>
+    <button class="cart-btn" id="cartBtn" aria-label="السلة"><svg class="i"><use href="#i-bag"/></svg><span>السلة</span><span class="n" id="cartN">0</span></button>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow rv"><svg class="i"><use href="#i-spark"/></svg> مجموعة المسك من ÉLORA</span>
+        <h1 class="rv"><span class="gold-text">سبعة عطور</span><br>وتوقيعك واحد</h1>
+        <p class="lead rv">من دفء الهيل إلى بريق الماس — سبع شخصيات عطرية في قوارير زجاجية بغطاء كروي منقوش. اختر العطر الذي يشبهك، أو امتلك المجموعة كاملة.</p>
+        <div class="price-tag rv"><span class="num gold-text">199</span><span class="cur">درهماً</span><small>للعطور السبعة كاملة<br>أو باقة 4 عطور بـ 149 · العطر الواحد 69</small></div>
+        <div class="cta-row rv">
+          <a class="btn btn-gold" href="#order"><svg class="i"><use href="#i-bag"/></svg> اطلب الآن</a>
+          <a class="btn btn-wa" data-wa href="#"><svg class="i"><use href="#i-wa"/></svg> اطلب عبر واتساب</a>
+        </div>
+        <div class="assure rv">
+          <span><svg class="i"><use href="#i-shield"/></svg> لا دفع مسبق عبر الإنترنت</span>
+          <span><svg class="i"><use href="#i-phone"/></svg> نتصل بك لتأكيد طلبك</span>
+          <span><svg class="i"><use href="#i-gift"/></svg> هدية أنيقة جاهزة</span>
+        </div>
+      </div>
+      <div style="position:relative;justify-self:center">
+        <img class="float-b a" src="media/almas.webp" alt="" aria-hidden="true">
+        <img class="float-b b" src="media/rumman.webp" alt="" aria-hidden="true">
+        <div class="phone" id="phone">
+          <video id="adv" src="media/elora-ad.mp4" poster="media/poster.jpg" muted playsinline loop preload="metadata"></video>
+          <button class="snd" id="snd" aria-label="الصوت"><svg class="i"><use href="#i-mute"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="marq" aria-hidden="true"><div class="track" id="marq"></div></div>
+
+  <!-- ORBIT CAROUSEL -->
+  <section id="collection">
+    <div class="wrap">
+      <div class="head rv"><div class="k latin">THE COLLECTION</div><h2>اسحب… والمس عطرك</h2><p>مرّر القوارير بإصبعك، والمس القارورة الأمامية لترى رذاذها.</p></div>
+      <div class="orbit rv" id="orbit">
+        <div class="rays"></div><div class="halo"></div><div class="floor"></div><div class="ring"></div>
+        <button class="nav-arrow prev" id="prev" aria-label="السابق"><svg class="i"><use href="#i-r"/></svg></button>
+        <button class="nav-arrow next" id="next" aria-label="التالي"><svg class="i"><use href="#i-l"/></svg></button>
+        <div class="hint"><svg class="i"><use href="#i-hand"/></svg> اسحب للتنقل</div>
+      </div>
+      <div class="dots" id="dots"></div>
+      <div class="pinfo" id="pinfo"></div>
+    </div>
+  </section>
+
+  <!-- MOOD FINDER -->
+  <section id="mood" class="alt">
+    <div class="wrap">
+      <div class="head rv"><div class="k latin">FIND YOUR SCENT</div><h2>ما مزاجك اليوم؟</h2><p>اختر إحساساً، ونرشّح لك عطره.</p></div>
+      <div class="moods rv" id="moods"></div>
+      <div class="mood-result" id="moodRes"></div>
+    </div>
+  </section>
+
+  <!-- STORY -->
+  <section>
+    <div class="wrap">
+      <div class="head rv"><div class="k latin">CRAFTED DETAILS</div><h2>تفاصيل تُرى قبل أن تُشمّ</h2><p>غطاء كروي منقوش، طوق ذهبي، وزجاج يلتقط الضوء بلون عطره.</p></div>
+      <div class="story">
+        <figure class="shot rv" style="margin:0"><img src="media/open-ward.webp" alt="مسك الورد مفتوحاً" loading="lazy"><figcaption>رذاذ ناعم من الورد</figcaption></figure>
+        <figure class="shot rv" style="margin:0"><img src="media/open-amber.webp" alt="مسك العنبر مفتوحاً" loading="lazy"><figcaption>ذهب العنبر الدافئ</figcaption></figure>
+        <figure class="shot rv" style="margin:0"><img src="media/open-almas.webp" alt="مسك الماس مفتوحاً" loading="lazy"><figcaption>بريق الماس الملكي</figcaption></figure>
+      </div>
+      <div class="feats">
+        <div class="feat rv"><svg><use href="#i-drop"/></svg><b>سبع شخصيات</b><span>لكل يوم عطر، ولكل مناسبة إحساس.</span></div>
+        <div class="feat rv"><svg><use href="#i-gem"/></svg><b>قارورة فاخرة</b><span>زجاج ملوّن وغطاء منقوش يزيّن رفّك.</span></div>
+        <div class="feat rv"><svg><use href="#i-gift"/></svg><b>هدية مثالية</b><span>للأم، للصديقة، أو لنفسك.</span></div>
+        <div class="feat rv"><svg><use href="#i-shield"/></svg><b>طلب بلا مخاطرة</b><span>لا دفع عبر الإنترنت، نؤكد معك أولاً.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BUNDLES -->
+  <section id="bundles" class="alt">
+    <div class="wrap">
+      <div class="head rv"><div class="k latin">CHOOSE YOUR SET</div><h2>كلما اخترت أكثر… وفّرت أكثر</h2><p>العطر الواحد بـ 69 درهماً، والباقات تخفض سعر العطر حتى 28 درهماً فقط.</p></div>
+      <div class="bundles" id="bundlesEl"></div>
+    </div>
+  </section>
+
+  <!-- HOW -->
+  <section>
+    <div class="wrap">
+      <div class="head rv"><div class="k latin">HOW IT WORKS</div><h2>ثلاث خطوات فقط</h2></div>
+      <div class="steps">
+        <div class="step rv"><b>اختر عطرك</b><p>أضف عطراً أو أكثر إلى السلة.</p></div>
+        <div class="step rv"><b>اكتب معلوماتك</b><p>الاسم، رقم الهاتف، والعنوان — أقل من دقيقة.</p></div>
+        <div class="step rv"><b>نتصل بك</b><p>نؤكد الطلب معك هاتفياً أو عبر واتساب قبل الإرسال.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ORDER -->
+  <section id="order">
+    <div class="wrap">
+      <div class="head rv"><div class="k latin">ORDER NOW</div><h2>أكمل طلبك</h2><p>لن تدفع شيئاً الآن.</p></div>
+      <div class="order">
+        <form class="card rv" id="form" novalidate>
+          <h3>معلومات التوصيل</h3>
+          <div class="f"><label for="fname">الاسم الكامل</label><input id="fname" name="name" autocomplete="name" required placeholder="مثال: فاطمة الزهراء"><div class="err"></div></div>
+          <div class="f"><label for="fphone">رقم الهاتف</label><input id="fphone" name="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" required placeholder="06 XX XX XX XX"><div class="err"></div></div>
+          <div class="row2">
+            <div class="f"><label for="fcity">المدينة</label><input id="fcity" name="city" autocomplete="address-level2" required placeholder="المدينة"><div class="err"></div></div>
+            <div class="f"><label for="fqty">ملاحظة (اختياري)</label><input id="fnote" name="note" placeholder="وقت مناسب للاتصال…"><div class="err"></div></div>
+          </div>
+          <div class="f"><label for="faddr">العنوان الكامل</label><textarea id="faddr" name="address" rows="2" autocomplete="street-address" required placeholder="الحي، الشارع، رقم المنزل"></textarea><div class="err"></div></div>
+          <input class="hp" tabindex="-1" autocomplete="off" name="website" id="fweb" aria-hidden="true">
+          <button class="btn btn-gold" style="width:100%" id="submit" type="submit"><svg class="i"><use href="#i-check"/></svg> تأكيد الطلب</button>
+          <div class="note"><svg class="i"><use href="#i-shield"/></svg><span>معلوماتك تُستخدم فقط لتوصيل طلبك والتواصل معك بخصوصه.</span></div>
+        </form>
+        <div class="card sumcard rv">
+          <h3>طلبك</h3>
+          <div id="summary"></div>
+          <div class="pnote"></div><div class="total"><span>المجموع</span><b id="totalEl">0</b></div>
+          <a class="btn btn-wa" data-wa-order href="#" style="width:100%;margin-top:14px"><svg class="i"><use href="#i-wa"/></svg> أو أرسل الطلب عبر واتساب</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="alt">
+    <div class="wrap">
+      <div class="head rv"><div class="k latin">QUESTIONS</div><h2>أسئلة شائعة</h2></div>
+      <div class="faq" id="faq"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <img src="media/logo.webp" alt="ÉLORA" loading="lazy">
+    <div class="latin" style="color:var(--gold2)">BEAUTY · FRAGRANCE · LIFESTYLE</div>
+    <p class="serif" style="font-size:22px;margin:8px 0">بشغف: فاطمة الزهراء وسهام</p>
+    <p><a data-wa href="#" style="text-decoration:none;display:inline-flex;gap:8px;align-items:center"><svg class="i"><use href="#i-wa"/></svg> <span dir="ltr">0646176351</span></a></p>
+    <small>© <span id="yr"></span> ÉLORA</small>
+  </div>
+</footer>
+
+<a class="wa-fab" data-wa href="#" aria-label="واتساب"><svg><use href="#i-wa"/></svg></a>
+<div class="sticky" id="sticky"><div class="sp"><small>من</small> 69 <small>درهماً</small></div><a class="btn btn-gold" href="#order" id="stickyCta"><svg class="i"><use href="#i-bag"/></svg> اطلب الآن</a></div>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="السلة">
+  <div class="dh"><h3>سلتك</h3><button class="x" id="closeDr" aria-label="إغلاق"><svg class="i"><use href="#i-x"/></svg></button></div>
+  <div class="list" id="drList"></div>
+  <div class="pnote"></div><div class="total"><span>المجموع</span><b id="drTotal">0</b></div>
+  <a class="btn btn-gold" href="#order" id="drGo" style="margin-top:12px">إتمام الطلب</a>
+</aside>
+
+<div class="modal" id="modal"><div class="card">
+  <div class="check"><svg><use href="#i-check"/></svg></div>
+  <h3 id="mTitle">شكراً لك</h3>
+  <p id="mText" style="color:var(--mute)"></p>
+  <a class="btn btn-wa" id="mWa" href="#" target="_blank" rel="noopener" style="width:100%;margin-top:8px"><svg class="i"><use href="#i-wa"/></svg> تأكيد سريع عبر واتساب</a>
+  <button class="btn btn-ghost" id="mClose" style="width:100%;margin-top:10px">العودة إلى المتجر</button>
+</div></div>
+<div class="modal" id="picker"><div class="card">
+  <h3>اختر عطورك الأربعة</h3>
+  <p style="color:var(--mute);margin:-6px 0 12px">باقة 4 عطور بـ 149 درهماً — <span id="pkCount">0</span>/4</p>
+  <div class="pk-grid" id="pkGrid"></div>
+  <button class="btn btn-gold" id="pkOk" style="width:100%;margin-top:14px" disabled>أضف الباقة إلى السلة</button>
+  <button class="btn btn-ghost" id="pkClose" style="width:100%;margin-top:10px">إلغاء</button>
+</div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ================= CONFIG — edit here ================= */
+const CONFIG = {
+  sheetUrl: "https://script.google.com/macros/s/AKfycbwhf6tSt0Hz8qqC5FRDuUBc33tRl9xTGsBoNOH3jVnQgfW2nd9yEv-Mf1M-5Wj5xvizZw/exec", // ELORA own sheet (independent from COD store)
+  whatsapp: "212646176351",     // 0646176351 in international format
+  price: 69,                    // one bottle
+  packs: [{n:7, price:199, name:"المجموعة الكاملة"}, {n:4, price:149, name:"باقة 4 عطور"}],
+  currency: "درهم",
+  brand: "ÉLORA"
+};
+const PRODUCTS = [
+  {id:"ward",   ar:"مسك الورد",   en:"MUSK ROSE",        c:"#f07aa0", c2:"#ffd6e2", mood:["ناعم","رومانسي"], d:"مستوحى من رقّة الورد الوردي — حضور ناعم يترك أثراً لطيفاً أينما مررت."},
+  {id:"hail",   ar:"مسك الهيل",   en:"MUSK CARDAMOM",    c:"#d4b52e", c2:"#f6e58a", mood:["دافئ","شرقي"],   d:"مستوحى من دفء الهيل — لمسة شرقية دافئة بطابع أصيل."},
+  {id:"rumman", ar:"مسك الرمان",  en:"MUSK POMEGRANATE", c:"#d0203a", c2:"#ff9a86", mood:["جريء","فاكهي"],  d:"مستوحى من الرمان الياقوتي — حيوية وجرأة بلون الياقوت."},
+  {id:"amber",  ar:"مسك العنبر",  en:"MUSK AMBER",       c:"#e0952a", c2:"#ffe6b0", mood:["فاخر","دافئ"],   d:"مستوحى من العنبر الذهبي — عمق دافئ وفخامة هادئة."},
+  {id:"zuhur",  ar:"مسك الزهور",  en:"MUSK FLOWERS",     c:"#19b8c0", c2:"#d2fffa", mood:["منعش","زهري"],   d:"مستوحى من باقة زهور منعشة — صفاء وانتعاش طوال اليوم."},
+  {id:"tayyib", ar:"مسك الطيب",   en:"MUSK AL TAYEB",    c:"#9bd33a", c2:"#f2ffc0", mood:["مشرق","نظيف"],   d:"مستوحى من الإشراقة الخضراء — إحساس بالنظافة والانطلاق."},
+  {id:"almas",  ar:"مسك الماس",   en:"MUSK DIAMOND",     c:"#3b5ee0", c2:"#d6e4ff", mood:["ملكي","غامض"],   d:"مستوحى من بريق الماس الأزرق — فخامة ملكية بحضور غامض."}
+];
+const MOODS = [
+  {t:"دافئ وجذّاب", s:"للمساء واللقاءات", ids:["amber","hail"]},
+  {t:"ناعم ورومانسي", s:"لإحساس رقيق", ids:["ward"]},
+  {t:"منعش ومشرق", s:"لصباح نشيط", ids:["zuhur","tayyib"]},
+  {t:"فاخر وجريء", s:"لحضور لا يُنسى", ids:["almas","rumman"]}
+];
+const FAQ = [
+  ["كيف أطلب؟","اختر عطرك وأضفه إلى السلة، ثم املأ الاسم ورقم الهاتف والعنوان واضغط «تأكيد الطلب». يمكنك أيضاً الطلب مباشرة عبر واتساب."],
+  ["هل أدفع عبر الإنترنت؟","لا. هذه الصفحة لا تطلب أي معلومات بنكية. نتواصل معك لتأكيد الطلب وتفاصيل التوصيل والدفع."],
+  ["كم الأسعار؟","العطر الواحد 69 درهماً، باقة 4 عطور تختارها بنفسك 149 درهماً، والمجموعة الكاملة (7 عطور) 199 درهماً. السلة تطبّق أفضل سعر تلقائياً حسب عدد العطور."],
+  ["هل يمكنني اختيار أكثر من عطر؟","نعم، أضف ما تشاء من العطور وبالكمية التي تريد، أو اختر المجموعة الكاملة بضغطة واحدة."],
+  ["كيف أتواصل معكم؟","عبر واتساب على الرقم 0646176351، وسنرد عليك في أقرب وقت."]
+];
+/* ====================================================== */
+
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const byId = Object.fromEntries(PRODUCTS.map(p => [p.id, p]));
+const img = id => `media/${id}.webp`;
+const fmt = n => `${n} ${CONFIG.currency}`;
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+$("#yr").textContent = new Date().getFullYear();
+
+/* ---------- WhatsApp ---------- */
+const waLink = txt => `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(txt)}`;
+function waGeneral(){ const p = PRODUCTS[active()]; return waLink(`مرحباً ${CONFIG.brand}، أريد طلب عطر ${p.ar}.`); }
+document.addEventListener("click", e => {
+  const a = e.target.closest("[data-wa]"); if (!a) return;
+  e.preventDefault(); window.open(waGeneral(), "_blank", "noopener");
+});
+
+/* ---------- marquee ---------- */
+(() => { const s = PRODUCTS.map(p => `<span>${p.ar}<i style="background:${p.c}"></i></span>`).join(""); $("#marq").innerHTML = s + s + s + s; })();
+
+/* ---------- hero video ---------- */
+const adv = $("#adv");
+new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? adv.play().catch(()=>{}) : adv.pause()), {threshold:.35}).observe(adv);
+$("#snd").onclick = () => { adv.muted = !adv.muted; $("#snd use").setAttribute("href", adv.muted ? "#i-mute" : "#i-vol"); if (!adv.muted) adv.play().catch(()=>{}); };
+const phone = $("#phone");
+if (!reduce && matchMedia("(pointer:fine)").matches) addEventListener("pointermove", e => {
+  const x = e.clientX / innerWidth - .5, y = e.clientY / innerHeight - .5;
+  phone.style.transform = `perspective(1200px) rotateY(${-8 + x * 10}deg) rotateX(${3 - y * 8}deg)`;
+});
+
+/* ---------- cart (persisted) ---------- */
+let cart = {};
+try { cart = JSON.parse(localStorage.getItem("elora_cart") || "{}") || {}; } catch (e) { cart = {}; }
+const save = () => { try { localStorage.setItem("elora_cart", JSON.stringify(cart)); } catch (e) {} };
+const count = () => Object.values(cart).reduce((a, b) => a + b, 0);
+function bestPrice(n){ // cheapest mix of 7-packs, 4-packs and singles for n bottles
+  let best = {price: n * CONFIG.price, packs: []};
+  const [P7, P4] = CONFIG.packs;
+  for (let a = 0; a * P7.n <= n; a++) for (let b = 0; a * P7.n + b * P4.n <= n; b++){
+    const r = n - a * P7.n - b * P4.n, price = a * P7.price + b * P4.price + r * CONFIG.price;
+    if (price < best.price) best = {price, packs: [...Array(a).fill(P7), ...Array(b).fill(P4)], singles: r};
+  }
+  if (!best.singles && best.singles !== 0) best.singles = n;
+  return best;
+}
+const total = () => bestPrice(count()).price;
+function priceNote(){
+  const n = count(); if (!n) return "";
+  const bp = bestPrice(n), full = n * CONFIG.price, save = full - bp.price;
+  let h = "";
+  if (bp.packs.length) h += `<div class="deal">طُبّق تلقائياً: ${bp.packs.map(p => p.name).join(" + ")}${bp.singles ? ` + ${bp.singles} منفرد` : ""} — وفّرت <b>${save} درهماً</b></div>`;
+  // honest upsell: smallest k so that n+k bottles cost <= current, or the next pack
+  for (let k = 1; k <= 3; k++){ const np = bestPrice(n + k).price; if (np <= bp.price){ h += `<div class="nudge">أضف ${k === 1 ? "عطراً واحداً" : k === 2 ? "عطرين" : "3 عطور"} وادفع <b>${np} درهماً</b> فقط بدل ${bp.price}</div>`; return h; } }
+  if (n < 4) h += `<div class="nudge">أضف ${4 - n === 1 ? "عطراً واحداً" : (4 - n) + " عطور"} لتحصل على باقة 4 عطور بـ 149 درهماً</div>`;
+  else if (n < 7) h += `<div class="nudge">أضف ${7 - n === 1 ? "عطراً واحداً" : (7 - n) + " عطور"} وخذ المجموعة الكاملة بـ 199 درهماً</div>`;
+  return h;
+}
+function add(id, n = 1, fromEl){
+  cart[id] = (cart[id] || 0) + n; if (cart[id] <= 0) delete cart[id];
+  save(); renderCart();
+  if (n > 0){ toast(id); flyToCart(id, fromEl); }
+}
+function setQty(id, q){ if (q <= 0) delete cart[id]; else cart[id] = q; save(); renderCart(); }
+function lines(){ return Object.entries(cart).filter(([id]) => byId[id]); }
+function itemRow(id, q){
+  const p = byId[id];
+  return `<div class="sum-item"><img src="${img(id)}" alt=""><div><b>${p.ar}</b><div style="color:var(--mute);font-size:13px">${fmt(CONFIG.price)} × ${q}</div></div>
+  <div class="qty"><button type="button" data-q="${id}" data-d="1" aria-label="زيادة">+</button><span>${q}</span><button type="button" data-q="${id}" data-d="-1" aria-label="إنقاص">−</button></div></div>`;
+}
+function quickPick(){
+  return `<div class="empty">سلتك فارغة — اختر عطراً:</div><div class="quick">${PRODUCTS.map(p => `<button type="button" data-add="${p.id}"><i style="background:${p.c}"></i>${p.ar}</button>`).join("")}</div>`;
+}
+function renderCart(){
+  const L = lines(), html = L.length ? L.map(([id, q]) => itemRow(id, q)).join("") : quickPick();
+  $("#summary").innerHTML = html; $("#drList").innerHTML = html;
+  $("#totalEl").textContent = fmt(total()); $("#drTotal").textContent = fmt(total());
+  $$(".pnote").forEach(el => el.innerHTML = priceNote());
+  const n = $("#cartN"); n.textContent = count(); n.classList.toggle("on", count() > 0);
+}
+document.addEventListener("click", e => {
+  const q = e.target.closest("[data-q]"); if (q){ const id = q.dataset.q; setQty(id, (cart[id] || 0) + +q.dataset.d); return; }
+  const a = e.target.closest("[data-add]"); if (a){ add(a.dataset.add, 1, a); }
+});
+const drawer = $("#drawer"), scrim = $("#scrim");
+const openDr = () => { drawer.classList.add("on"); scrim.classList.add("on"); };
+const closeDr = () => { drawer.classList.remove("on"); scrim.classList.remove("on"); };
+$("#cartBtn").onclick = openDr; $("#closeDr").onclick = closeDr; scrim.onclick = closeDr; $("#drGo").onclick = closeDr;
+
+function toast(id){
+  const p = byId[id], t = $("#toast");
+  t.classList.remove("bad"); t.innerHTML = `<img src="${img(id)}" alt=""> أُضيف <b>${p.ar}</b> إلى سلتك`;
+  t.classList.add("on"); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove("on"), 1800);
+}
+function flyToCart(id, fromEl){
+  if (reduce) return;
+  const from = (fromEl || $("#orbit")).getBoundingClientRect(), to = $("#cartBtn").getBoundingClientRect();
+  const f = document.createElement("img"); f.src = img(id); f.className = "fly";
+  f.style.left = (from.left + from.width / 2 - 45) + "px"; f.style.top = (from.top + from.height / 2 - 60) + "px";
+  document.body.appendChild(f);
+  requestAnimationFrame(() => { f.style.transform = `translate(${to.left - from.left - from.width / 2 + 30}px,${to.top - from.top - from.height / 2 + 40}px) scale(.2) rotate(-20deg)`; f.style.opacity = ".2"; });
+  setTimeout(() => { f.remove(); const b = $("#cartBtn"); b.classList.remove("bump"); void b.offsetWidth; b.classList.add("bump"); }, 800);
+}
+
+/* ---------- ORBIT carousel ---------- */
+const orbit = $("#orbit"), N = PRODUCTS.length;
+const items = PRODUCTS.map((p, i) => {
+  const d = document.createElement("div"); d.className = "item"; d.dataset.i = i;
+  d.innerHTML = `<img src="${img(p.id)}" alt="${p.ar}" draggable="false"><img class="refl" src="${img(p.id)}" alt="" aria-hidden="true">`;
+  orbit.appendChild(d); return d;
+});
+$("#dots").innerHTML = PRODUCTS.map((p, i) => `<button style="--dc:${p.c}" data-dot="${i}" aria-label="${p.ar}"></button>`).join("");
+let pos = 0, vel = 0, target = 0, dragging = false, lastX = 0, lastT = 0, moved = 0, idleT = performance.now(), shown = -1, tilt = {x:0, y:0};
+const wrapI = i => ((i % N) + N) % N;
+const active = () => wrapI(Math.round(pos));
+function layout(t){
+  const W = orbit.clientWidth, R = Math.min(W * 0.40, 420);
+  items.forEach((el, i) => {
+    let rel = i - pos; rel = ((rel + N / 2) % N + N) % N - N / 2;
+    const th = rel * (2 * Math.PI / N), x = Math.sin(th) * R, z = Math.cos(th);
+    const depth = (z + 1) / 2, s = .42 + .58 * Math.pow(depth, 1.6);
+    const front = Math.max(0, 1 - Math.abs(rel) * 1.6);
+    const bob = Math.sin(t / 900 + i) * 6 * depth - front * 26;
+    const ry = -Math.sin(th) * 32 + front * tilt.x * 12, rx = front * tilt.y * -8;
+    el.style.transform = `translate3d(${-x}px,${bob - (1 - depth) * 70}px,0) scale(${s}) rotateY(${ry}deg) rotateX(${rx}deg)`;
+    el.style.zIndex = Math.round(depth * 100);
+    el.style.opacity = (.35 + .65 * depth).toFixed(3);
+    el.style.filter = `blur(${((1 - depth) * 2.6).toFixed(2)}px) brightness(${(.85 + .15 * depth).toFixed(3)}) saturate(${(.7 + .3 * depth).toFixed(2)})`;
+  });
+}
+function setActiveUI(i){
+  if (i === shown) return; shown = i;
+  const p = PRODUCTS[i];
+  document.documentElement.style.setProperty("--c", p.c); document.documentElement.style.setProperty("--c2", p.c2);
+  fx.color = p.c;
+  $$("#dots button").forEach((b, k) => b.classList.toggle("on", k === i));
+  const el = $("#pinfo");
+  el.innerHTML = `<div class="swap"><div class="en latin">${p.en}</div><h3>${p.ar}</h3><div class="mood">${p.mood.map(m => `<span>${m}</span>`).join("")}</div><p>${p.d}</p></div>
+  <div class="act swap"><div class="pp">${CONFIG.price} <small>درهماً</small></div>
+  <button class="btn btn-gold" data-buy="${p.id}"><svg class="i"><use href="#i-check"/></svg> اطلب الآن</button>
+  <button class="btn btn-line" data-add="${p.id}"><svg class="i"><use href="#i-bag"/></svg> أضف إلى السلة</button></div>`;
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-buy]"); if (b){ if (!cart[b.dataset.buy]) add(b.dataset.buy, 1, b); location.hash = ""; $("#order").scrollIntoView({behavior: reduce ? "auto" : "smooth"}); }
+  const d = e.target.closest("[data-dot]"); if (d) goTo(+d.dataset.dot);
+});
+function goTo(i){ // shortest path
+  let diff = ((i - pos) % N + N) % N; if (diff > N / 2) diff -= N;
+  target = Math.round(pos + diff); idleT = performance.now();
+}
+$("#prev").onclick = () => { target = Math.round(target) - 1; idleT = performance.now(); };
+$("#next").onclick = () => { target = Math.round(target) + 1; idleT = performance.now(); };
+orbit.addEventListener("pointerdown", e => {
+  if (e.target.closest(".nav-arrow")) return;
+  dragging = true; moved = 0; lastX = e.clientX; lastT = performance.now(); vel = 0; orbit.setPointerCapture(e.pointerId);
+});
+orbit.addEventListener("pointermove", e => {
+  const r = orbit.getBoundingClientRect();
+  tilt.x = ((e.clientX - r.left) / r.width - .5) * 2; tilt.y = ((e.clientY - r.top) / r.height - .5) * 2;
+  if (!dragging) return;
+  const now = performance.now(), dx = e.clientX - lastX, k = 1 / (orbit.clientWidth * .32);
+  pos += dx * k; target = pos; vel = dx * k / Math.max(1, now - lastT) * 16; moved += Math.abs(dx);
+  lastX = e.clientX; lastT = now; idleT = now;
+});
+const endDrag = e => {
+  if (!dragging) return; dragging = false;
+  target = Math.round(pos + vel * 6);
+  if (moved < 8){ // tap
+    const el = e.target.closest && document.elementsFromPoint(e.clientX, e.clientY).find(n => n.classList && n.classList.contains("item"));
+    if (el){ const i = +el.dataset.i; if (i === active()) spray(el); else goTo(i); }
+  }
+};
+orbit.addEventListener("pointerup", endDrag); orbit.addEventListener("pointercancel", endDrag);
+orbit.addEventListener("pointerleave", () => { tilt.x = tilt.y = 0; });
+addEventListener("keydown", e => { if (e.key === "ArrowLeft") $("#next").click(); if (e.key === "ArrowRight") $("#prev").click(); });
+let orbitVisible = true;
+new IntersectionObserver(es => { orbitVisible = es[0].isIntersecting; }, {threshold:.2}).observe(orbit);
+function spray(el){
+  const r = el.getBoundingClientRect(), p = PRODUCTS[active()];
+  fx.burst(r.left + r.width * .5, r.top + r.height * .12, p.c, p.c2, 140);
+  el.animate([{transform: el.style.transform}, {transform: el.style.transform + " scale(1.04)"}, {transform: el.style.transform}], {duration: 420, easing: "ease-out"});
+}
+
+/* ---------- ambient particles + spray bursts (canvas) ---------- */
+const fx = (() => {
+  const cv = $("#fx"), ctx = cv.getContext("2d"); let W, H, dpr;
+  const dust = [], parts = []; const o = {color:"#f07aa0"};
+  function resize(){ dpr = Math.min(devicePixelRatio || 1, 2); W = cv.width = innerWidth * dpr; H = cv.height = innerHeight * dpr; cv.style.width = innerWidth + "px"; cv.style.height = innerHeight + "px"; }
+  resize(); addEventListener("resize", resize);
+  const nDust = innerWidth < 700 ? 30 : 60;
+  for (let i = 0; i < nDust; i++) dust.push({x:Math.random(), y:Math.random(), z:Math.random(), s:Math.random() * 6.28, v:.2 + Math.random() * .6});
+  o.burst = (x, y, c, c2, n) => { if (reduce) return;
+    for (let i = 0; i < n; i++){ const a = -Math.PI / 2 + (Math.random() - .5) * 1.6, sp = 2 + Math.random() * 9;
+      parts.push({x:x * dpr, y:y * dpr, vx:Math.cos(a) * sp * dpr, vy:Math.sin(a) * sp * dpr, l:1, d:.008 + Math.random() * .02, r:(.6 + Math.random() * 2.4) * dpr, c:Math.random() < .6 ? c : (Math.random() < .5 ? c2 : "#d6a77c")}); } };
+  function frame(t){
+    ctx.clearRect(0, 0, W, H);
+    ctx.globalCompositeOperation = "source-over";
+    for (const d of dust){
+      d.y -= .00012 * d.v; if (d.y < -.02) d.y = 1.02;
+      const x = (d.x + Math.sin(t / 3000 + d.s) * .01) * W, y = d.y * H, tw = .35 + .65 * Math.abs(Math.sin(t / 700 + d.s * 3));
+      const r = (.6 + d.z * 1.8) * dpr;
+      ctx.fillStyle = d.z > .5 ? o.color : "#d6a77c"; ctx.globalAlpha = .22 * tw * (.4 + d.z * .6);
+      ctx.beginPath(); ctx.arc(x, y, r, 0, 6.283); ctx.fill();
+    }
+    for (let i = parts.length - 1; i >= 0; i--){
+      const p = parts[i]; p.x += p.vx; p.y += p.vy; p.vx *= .955; p.vy = p.vy * .955 - .02 * dpr; p.l -= p.d;
+      if (p.l <= 0){ parts.splice(i, 1); continue; }
+      ctx.globalAlpha = p.l; ctx.fillStyle = p.c; ctx.beginPath(); ctx.arc(p.x, p.y, p.r * (1.5 - p.l * .5), 0, 6.283); ctx.fill();
+    }
+    ctx.globalAlpha = 1; ctx.globalCompositeOperation = "source-over";
+  }
+  o.frame = frame; return o;
+})();
+
+/* ---------- main loop ---------- */
+function loop(t){
+  if (!dragging){
+    if (!reduce && orbitVisible && t - idleT > 4200){ target = Math.round(target) + 1; idleT = t; }
+    pos += (target - pos) * .085;
+  }
+  layout(t); setActiveUI(active()); fx.frame(t);
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+
+/* ---------- mood finder ---------- */
+$("#moods").innerHTML = MOODS.map((m, k) => `<button class="mood-card" data-mood="${k}"><b>${m.t}</b><span>${m.s}</span><i class="sw" style="background:linear-gradient(135deg,${m.ids.map(i => byId[i].c).join(",")}${m.ids.length < 2 ? "," + byId[m.ids[0]].c2 : ""})"></i></button>`).join("");
+document.addEventListener("click", e => {
+  const m = e.target.closest("[data-mood]"); if (!m) return;
+  const mo = MOODS[+m.dataset.mood], id = mo.ids[Math.floor(Math.random() * mo.ids.length)], i = PRODUCTS.findIndex(p => p.id === id);
+  $("#moodRes").innerHTML = `عطرك المقترح: <b class="serif" style="font-size:22px">${byId[id].ar}</b>`;
+  goTo(i); setTimeout(() => $("#collection").scrollIntoView({behavior: reduce ? "auto" : "smooth"}), 350);
+});
+
+/* ---------- bundles ---------- */
+const BUNDLES = [
+  {t:"عطر واحد", ids:["ward"], c:"جرّب توقيعك الأول", pick:true, price:CONFIG.price, n:1},
+  {t:"باقة 4 عطور", ids:["amber","ward","zuhur","almas"], c:"اختر العطور الأربعة بنفسك", tag:"مثالية كهدية", choose:4, price:CONFIG.packs[1].price, n:4},
+  {t:"المجموعة الكاملة", ids:PRODUCTS.map(p => p.id), c:"العطور السبعة كلها", star:true, tag:"أفضل قيمة", price:CONFIG.packs[0].price, n:7}
+];
+$("#bundlesEl").innerHTML = BUNDLES.map((b, k) => `<div class="bundle rv ${b.star ? "star" : ""}">${b.tag ? `<span class="tag">${b.tag}</span>` : ""}
+  <h3>${b.t}</h3><div class="cnt">${b.c}</div>
+  <div class="stack">${b.ids.slice(0, 7).map(id => `<img src="${img(id)}" alt="" loading="lazy">`).join("")}</div>
+  <div class="bp">${b.price} <small>درهماً</small></div><div class="per">${b.n > 1 ? `${Math.round(b.price / b.n)} درهماً للعطر · وفّر ${b.n * CONFIG.price - b.price} درهماً` : "للعطر الواحد"}</div>
+  <button class="btn ${b.star ? "btn-gold" : "btn-line"}" data-bundle="${k}">${b.pick ? "اختر عطرك" : b.choose ? "اختر عطورك الأربعة" : "أضف المجموعة"}</button></div>`).join("");
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-bundle]"); if (!b) return;
+  const B = BUNDLES[+b.dataset.bundle];
+  if (B.pick){ $("#collection").scrollIntoView({behavior: reduce ? "auto" : "smooth"}); return; }
+  if (B.choose){ openPicker(); return; }
+  B.ids.forEach(id => { cart[id] = (cart[id] || 0) + 1; }); save(); renderCart(); toast(B.ids[0]); flyToCart(B.ids[0], b); setTimeout(openDr, 700);
+});
+
+/* ---------- 4-pack picker ---------- */
+let pk = [];
+function drawPicker(){
+  $("#pkGrid").innerHTML = PRODUCTS.map(p => `<button type="button" class="pk ${pk.includes(p.id) ? "on" : ""}" data-pk="${p.id}" style="--pc:${p.c}"><img src="${img(p.id)}" alt=""><span>${p.ar}</span></button>`).join("");
+  $("#pkCount").textContent = pk.length; $("#pkOk").disabled = pk.length !== 4;
+}
+function openPicker(){ pk = []; drawPicker(); $("#picker").classList.add("on"); }
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-pk]"); if (!b) return;
+  const id = b.dataset.pk;
+  if (pk.includes(id)) pk = pk.filter(x => x !== id); else if (pk.length < 4) pk.push(id); else { toastMsg("الباقة 4 عطور فقط"); return; }
+  drawPicker();
+});
+$("#pkClose").onclick = () => $("#picker").classList.remove("on");
+$("#pkOk").onclick = () => { pk.forEach(id => { cart[id] = (cart[id] || 0) + 1; }); save(); renderCart(); $("#picker").classList.remove("on"); toast(pk[0]); setTimeout(openDr, 400); };
+
+/* ---------- FAQ ---------- */
+$("#faq").innerHTML = FAQ.map(([q, a]) => `<details class="rv"><summary>${q}<svg class="i"><use href="#i-plus"/></svg></summary><p>${a}</p></details>`).join("");
+
+/* ---------- order form ---------- */
+const form = $("#form");
+const normPhone = v => v.replace(/[\s\-.()]/g, "").replace(/^\+?212/, "0").replace(/^00212/, "0");
+const rules = {
+  name: v => v.trim().length >= 3 || "اكتب اسمك الكامل",
+  phone: v => /^0[5-7]\d{8}$/.test(normPhone(v)) || "رقم مغربي من 10 أرقام يبدأ بـ 06 أو 07 أو 05",
+  city: v => v.trim().length >= 2 || "اكتب مدينتك",
+  address: v => v.trim().length >= 6 || "اكتب عنواناً واضحاً للتوصيل"
+};
+function validate(){
+  let ok = true, first = null;
+  for (const [k, fn] of Object.entries(rules)){
+    const el = form.elements[k], r = fn(el.value), err = el.parentElement.querySelector(".err");
+    const bad = r !== true; el.setAttribute("aria-invalid", bad); err.textContent = bad ? r : "";
+    if (bad){ ok = false; first = first || el; }
+  }
+  if (first) first.focus();
+  return ok;
+}
+form.addEventListener("input", e => { if (e.target.getAttribute("aria-invalid") === "true"){ const r = rules[e.target.name]?.(e.target.value); if (r === true){ e.target.setAttribute("aria-invalid", false); e.target.parentElement.querySelector(".err").textContent = ""; } } });
+function orderText(d){
+  const L = lines().map(([id, q]) => `- ${byId[id].ar} × ${q}`).join("\n");
+  const bp = bestPrice(count()), off = bp.packs.map(p => p.name).join(" + ");
+  return `طلب جديد — ${CONFIG.brand}\n${L}${off ? "\nالعرض: " + off : ""}\nالمجموع: ${fmt(total())}\n\nالاسم: ${d.name}\nالهاتف: ${d.phone}\nالمدينة: ${d.city}\nالعنوان: ${d.address}${d.note ? "\nملاحظة: " + d.note : ""}`;
+}
+$("[data-wa-order]").addEventListener("click", e => {
+  e.preventDefault();
+  if (!lines().length){ $("#summary").scrollIntoView({behavior:"smooth", block:"center"}); return; }
+  const d = Object.fromEntries(new FormData(form));
+  window.open(waLink(orderText({name:d.name || "", phone:d.phone || "", city:d.city || "", address:d.address || "", note:d.note || ""})), "_blank", "noopener");
+});
+let sending = false;
+form.addEventListener("submit", async e => {
+  e.preventDefault(); if (sending) return;
+  if (!lines().length){ $("#summary").scrollIntoView({behavior:"smooth", block:"center"}); toastMsg("اختر عطراً واحداً على الأقل"); return; }
+  if (!validate()) return;
+  if ($("#fweb").value) return; // bot
+  const d = Object.fromEntries(new FormData(form)); d.phone = normPhone(d.phone);
+  const payload = {
+    date: new Date().toISOString(), name: d.name.trim(), phone: d.phone, city: d.city.trim(), address: d.address.trim(), note: (d.note || "").trim(),
+    items: lines().map(([id, q]) => `${byId[id].ar} x${q}`).join(" | "), quantity: count(), total: total(), offer: bestPrice(count()).packs.map(p => p.name).join(" + "), currency: "MAD",
+    page: location.href.split("#")[0], ua: navigator.userAgent.slice(0, 160)
+  };
+  const msg = orderText(d);
+  sending = true; const btn = $("#submit"); btn.disabled = true; btn.innerHTML = "جارٍ الإرسال…";
+  let viaSheet = false;
+  if (CONFIG.sheetUrl){
+    try { await fetch(CONFIG.sheetUrl, {method:"POST", mode:"no-cors", headers:{"Content-Type":"text/plain;charset=utf-8"}, body:JSON.stringify(payload)}); viaSheet = true; }
+    catch (err) { viaSheet = false; }
+  }
+  $("#mWa").href = waLink(msg);
+  if (viaSheet){
+    $("#mTitle").textContent = `شكراً ${payload.name.split(" ")[0]}، وصلنا طلبك`;
+    $("#mText").innerHTML = `${payload.items.replace(/ \| /g, "، ")}<br>المجموع: <b>${fmt(payload.total)}</b><br>سنتصل بك على <span dir="ltr">${payload.phone}</span> لتأكيد الطلب.`;
+  } else {
+    $("#mTitle").textContent = "خطوة أخيرة";
+    $("#mText").innerHTML = `اضغط الزر أدناه لإرسال طلبك عبر واتساب، وسنؤكده معك فوراً.<br>المجموع: <b>${fmt(payload.total)}</b>`;
+  }
+  $("#modal").classList.add("on");
+  if (viaSheet){ fx.burst(innerWidth / 2, innerHeight / 2 - 120, "#12a150", "#f07aa0", 160); cart = {}; save(); renderCart(); form.reset(); }
+  sending = false; btn.disabled = false; btn.innerHTML = `<svg class="i"><use href="#i-check"/></svg> تأكيد الطلب`;
+});
+$("#mClose").onclick = () => $("#modal").classList.remove("on");
+$("#mWa").addEventListener("click", () => { if (!CONFIG.sheetUrl){ cart = {}; save(); renderCart(); form.reset(); } setTimeout(() => $("#modal").classList.remove("on"), 400); });
+function toastMsg(s){ const t = $("#toast"); t.textContent = s; t.classList.add("on","bad"); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove("on"), 2000); }
+
+/* ---------- sticky bar + reveal ---------- */
+const sticky = $("#sticky");
+new IntersectionObserver(es => es.forEach(e => sticky.classList.toggle("on", !e.isIntersecting)), {threshold:0}).observe($(".hero .cta-row"));
+new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) sticky.classList.remove("on"); }), {threshold:.15}).observe($("#order"));
+const ro = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add("in"); ro.unobserve(e.target); } }), {threshold:.12});
+$$(".rv").forEach(el => ro.observe(el));
+renderCart();
+</script>
+</body>
+</html>

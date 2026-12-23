@@ -125,6 +125,15 @@ window.CATALOG = [
   "price2": 219,
   "cat": "kids",
   "badge": "جوج بـ 219"
+ },
+ {
+  "slug": "chauffage-mural",
+  "name": "سخان حائطي Climatex مع تيليكوموند",
+  "img": "cx-hero",
+  "price": 399,
+  "price2": 749,
+  "cat": "winter",
+  "badge": "جوج بـ 749"
  }
 ];
 window.CATS = [["kitchen", "المطبخ"], ["home", "الدار والتنظيم"], ["comfort", "الراحة والصحة"], ["kids", "هدايا ودراري"], ["tech", "إلكترونيات"], ["winter", "الشتا والمطر"]];

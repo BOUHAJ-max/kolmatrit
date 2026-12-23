@@ -620,6 +620,8 @@ form.addEventListener("submit", async e => {
   /* Purchase only for a real, sent order; one per order (event_id ready for CAPI dedup) */
   const dupKey = "kp_" + d.phone + "_" + d.sku;
   let dup = false; try { const last = +sessionStorage.getItem(dupKey) || 0; dup = Date.now() - last < 30 * 60 * 1000; sessionStorage.setItem(dupKey, Date.now()); } catch(e){}
+  /* manual advanced matching: pixel hashes these before sending (better match without CAPI) */
+  try { if (window.fbq && CONFIG.pixelId){ const nm = d.name.toLowerCase().split(/\s+/); fbq("init", CONFIG.pixelId, {ph: "212" + d.phone.slice(1), fn: nm[0], ln: nm.length > 1 ? nm[nm.length - 1] : undefined, ct: d.city.toLowerCase().replace(/\s+/g, ""), country: "ma"}); } } catch(e){}
   if (!dup) track("Purchase", {value: total, currency: "MAD", num_items: qty, content_ids: [CONFIG.sku], content_type: "product", content_name: CONFIG.product}, {eventID: d.event_id});
   btn.disabled = false; btn.innerHTML = SUBMIT_HTML();
   if (sent) form.reset();

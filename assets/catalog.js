@@ -98,6 +98,33 @@ window.CATALOG = [
   "price2": 649,
   "cat": "home",
   "badge": "جوج بـ 649"
+ },
+ {
+  "slug": "support-voiture",
+  "name": "حامل التيليفون للطوموبيل — ثابت ومتين",
+  "img": "ph-hero",
+  "price": 99,
+  "price2": 169,
+  "cat": "tech",
+  "badge": "جوج بـ 169"
+ },
+ {
+  "slug": "roulettes-electromenager",
+  "name": "حامل بالعجلات للماشينة والفريجيدير",
+  "img": "mv-hero",
+  "price": 119,
+  "price2": 199,
+  "cat": "home",
+  "badge": "جوج بـ 199"
+ },
+ {
+  "slug": "veilleuse-lapin",
+  "name": "ضو الأرنب — ضو الليل للدراري",
+  "img": "lp-hero",
+  "price": 129,
+  "price2": 219,
+  "cat": "kids",
+  "badge": "جوج بـ 219"
  }
 ];
 window.CATS = [["kitchen", "المطبخ"], ["home", "الدار والتنظيم"], ["comfort", "الراحة والصحة"], ["kids", "هدايا ودراري"], ["tech", "إلكترونيات"], ["winter", "الشتا والمطر"]];

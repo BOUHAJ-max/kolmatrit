@@ -498,7 +498,7 @@ const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAl
 const fmt = n => `${n} ${CONFIG.currency}`;
 const wa = t => `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(t)}`;
 const toast = t => { const el = $("#toast"); el.querySelector("span").textContent = t; el.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove("on"), 2400); };
-const track = (ev, data) => { try { if (window.fbq) fbq("track", ev, data); } catch(e){} };
+const track = (ev, data, opts) => { try { if (window.fbq) opts ? fbq("track", ev, data, opts) : fbq("track", ev, data); } catch(e){} };
 
 /* Meta Pixel (only when an ID is set) */
 if (CONFIG.pixelId){
@@ -607,7 +607,7 @@ form.addEventListener("submit", async e => {
   btn.disabled = true; btn.innerHTML = `<span class="spin"></span> كنسجلو الطلب…`;
   const phone = $("#fphone").value.replace(/[\s.-]/g, "").replace(/^(\+212|00212|212)/, "0");
   const total = priceFor(qty);
-  const d = {name: $("#fname").value.trim(), phone, city: $("#fcity").value.trim(), address: $("#faddr").value.trim(), qty, total, sku: CONFIG.sku, product: CONFIG.product, offer: qty >= 2 ? `عرض ${qty} قطع` : "قطعة وحدة"};
+  const d = {event_id: "ord_" + Date.now().toString(36) + Math.random().toString(36).slice(2, 8), name: $("#fname").value.trim(), phone, city: $("#fcity").value.trim(), address: $("#faddr").value.trim(), qty, total, sku: CONFIG.sku, product: CONFIG.product, offer: qty >= 2 ? `عرض ${qty} قطع` : "قطعة وحدة"};
   let sent = false;
   try {
     await fetch(CONFIG.sheetUrl, {method: "POST", mode: "no-cors", body: new URLSearchParams(Object.entries(d).map(([k, v]) => [k, String(v)]))});
@@ -617,7 +617,10 @@ form.addEventListener("submit", async e => {
   $("#mRecap").innerHTML = `<b>${CONFIG.product} × ${qty}</b><br>المجموع: <b style="color:var(--price)">${fmt(total)}</b> — توصيل مجاني<br>${d.city}`;
   if (!sent){ btn.disabled = false; btn.innerHTML = SUBMIT_HTML(); toast("وقع مشكل فالاتصال، عاود ضغط على تأكيد الطلب"); return; }
   $("#modal").classList.add("on"); confetti();
-  track("Purchase", {value: total, currency: "MAD", num_items: qty});
+  /* Purchase only for a real, sent order; one per order (event_id ready for CAPI dedup) */
+  const dupKey = "kp_" + d.phone + "_" + d.sku;
+  let dup = false; try { const last = +sessionStorage.getItem(dupKey) || 0; dup = Date.now() - last < 30 * 60 * 1000; sessionStorage.setItem(dupKey, Date.now()); } catch(e){}
+  if (!dup) track("Purchase", {value: total, currency: "MAD", num_items: qty, content_ids: [CONFIG.sku], content_type: "product", content_name: CONFIG.product}, {eventID: d.event_id});
   btn.disabled = false; btn.innerHTML = SUBMIT_HTML();
   if (sent) form.reset();
 });

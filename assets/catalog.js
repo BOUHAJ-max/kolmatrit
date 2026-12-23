@@ -53,6 +53,15 @@ window.CATALOG = [
   "price2": 549,
   "cat": "home",
   "badge": "جوج بـ 549"
+ },
+ {
+  "slug": "hope-p16",
+  "name": "تيليفون Hope P16 رقيق وخفيف",
+  "img": "hp-hero",
+  "price": 349,
+  "price2": 629,
+  "cat": "tech",
+  "badge": "جوج بـ 629"
  }
 ];
 window.CATS = [["kitchen", "المطبخ"], ["home", "الدار والتنظيم"], ["comfort", "الراحة والصحة"], ["kids", "هدايا ودراري"], ["tech", "إلكترونيات"], ["winter", "الشتا والمطر"]];

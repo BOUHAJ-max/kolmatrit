@@ -607,7 +607,11 @@ form.addEventListener("submit", async e => {
   btn.disabled = true; btn.innerHTML = `<span class="spin"></span> كنسجلو الطلب…`;
   const phone = $("#fphone").value.replace(/[\s.-]/g, "").replace(/^(\+212|00212|212)/, "0");
   const total = priceFor(qty);
-  const d = {event_id: "ord_" + Date.now().toString(36) + Math.random().toString(36).slice(2, 8), name: $("#fname").value.trim(), phone, city: $("#fcity").value.trim(), address: $("#faddr").value.trim(), qty, total, sku: CONFIG.sku, product: CONFIG.product, offer: qty >= 2 ? `عرض ${qty} قطع` : "قطعة وحدة"};
+  /* repeat submit of the same order within 30 min: no second Purchase (browser or server) */
+  const dupKey = "kp_" + phone + "_" + CONFIG.sku;
+  let dup = false; try { dup = Date.now() - (+sessionStorage.getItem(dupKey) || 0) < 30 * 60 * 1000; } catch(e){}
+  const ck = n => { const m = document.cookie.match("(?:^|; )" + n + "=([^;]*)"); return m ? decodeURIComponent(m[1]) : ""; };
+  const d = {capi: dup ? "0" : "1", ua: navigator.userAgent, fbp: ck("_fbp"), fbc: ck("_fbc") || (new URLSearchParams(location.search).get("fbclid") ? "fb.1." + Date.now() + "." + new URLSearchParams(location.search).get("fbclid") : ""), url: location.href.split("#")[0], event_id: "ord_" + Date.now().toString(36) + Math.random().toString(36).slice(2, 8), name: $("#fname").value.trim(), phone, city: $("#fcity").value.trim(), address: $("#faddr").value.trim(), qty, total, sku: CONFIG.sku, product: CONFIG.product, offer: qty >= 2 ? `عرض ${qty} قطع` : "قطعة وحدة"};
   let sent = false;
   try {
     await fetch(CONFIG.sheetUrl, {method: "POST", mode: "no-cors", body: new URLSearchParams(Object.entries(d).map(([k, v]) => [k, String(v)]))});
@@ -618,8 +622,7 @@ form.addEventListener("submit", async e => {
   if (!sent){ btn.disabled = false; btn.innerHTML = SUBMIT_HTML(); toast("وقع مشكل فالاتصال، عاود ضغط على تأكيد الطلب"); return; }
   $("#modal").classList.add("on"); confetti();
   /* Purchase only for a real, sent order; one per order (event_id ready for CAPI dedup) */
-  const dupKey = "kp_" + d.phone + "_" + d.sku;
-  let dup = false; try { const last = +sessionStorage.getItem(dupKey) || 0; dup = Date.now() - last < 30 * 60 * 1000; sessionStorage.setItem(dupKey, Date.now()); } catch(e){}
+  try { sessionStorage.setItem(dupKey, Date.now()); } catch(e){}
   /* manual advanced matching: pixel hashes these before sending (better match without CAPI) */
   try { if (window.fbq && CONFIG.pixelId){ const nm = d.name.toLowerCase().split(/\s+/); fbq("init", CONFIG.pixelId, {ph: "212" + d.phone.slice(1), fn: nm[0], ln: nm.length > 1 ? nm[nm.length - 1] : undefined, ct: d.city.toLowerCase().replace(/\s+/g, ""), country: "ma"}); } } catch(e){}
   if (!dup) track("Purchase", {value: total, currency: "MAD", num_items: qty, content_ids: [CONFIG.sku], content_type: "product", content_name: CONFIG.product}, {eventID: d.event_id});

@@ -227,6 +227,12 @@ table.spec tr:nth-child(odd) td{background:#fafbfc}
 .order-steps{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:-4px 0 14px;font-size:13px;color:var(--ink2);font-weight:600}
 .order-steps span{display:inline-flex;align-items:center;gap:5px;background:var(--buy-soft);color:#14532d;border-radius:999px;padding:4px 10px}
 .order-steps .i{width:14px;height:14px}
+
+/* sticky order bar: always visible */
+.sbar{transform:none!important}
+body{padding-bottom:calc(78px + env(safe-area-inset-bottom))}
+@media(min-width:960px){.sbar{display:flex!important;justify-content:center}.sbar .pp{min-width:140px}.sbar .btn{flex:0 1 420px}}
+.toast{bottom:calc(92px + env(safe-area-inset-bottom))!important}
 </style>
 </head>
 <body>
@@ -628,8 +634,8 @@ function confetti(){
 const sbar = $("#sbar"), orderSec = $("#order");
 const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); } }), {threshold: .12});
 $$(".rv").forEach(el => io.observe(el));
-const onScroll = () => { const r = orderSec.getBoundingClientRect(); sbar.classList.toggle("on", scrollY > 600 && !(r.top < innerHeight && r.bottom > 0)); };
-addEventListener("scroll", onScroll, {passive: true}); onScroll();
+sbar.classList.add("on");
+sbar.querySelector(".btn").addEventListener("click", e => { e.preventDefault(); orderSec.scrollIntoView({behavior: "smooth", block: "start"}); const f = ["fname","fphone","fcity","faddr"].map(id => $("#" + id)).find(el => !el.value.trim()); setTimeout(() => (f || $("#submit")).focus({preventScroll: true}), 450); track("InitiateCheckout", {value: priceFor(qty), currency: "MAD"}); });
 $("#q").addEventListener("keydown", e => { if (e.key === "Enter") location.href = "../"; });
 </script>
 </body>

@@ -216,6 +216,17 @@ table.spec tr:nth-child(odd) td{background:#fafbfc}
 .confetti{position:fixed;inset:0;pointer-events:none;z-index:120}
 .spin{width:20px;height:20px;border:3px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:sp .7s linear infinite}
 @keyframes sp{to{transform:rotate(360deg)}}
+
+/* CRO pass */
+.order-sec{scroll-margin-top:70px}
+.order-sec .sec-h h2{font-size:21px}
+.order-sec .card.pad{border:2px solid var(--buy);box-shadow:0 10px 30px rgba(22,163,74,.14)}
+#submit{height:58px;font-size:18px;font-weight:800}
+#submit .tp{opacity:.95;font-weight:700}
+.cta-row .btn-buy{height:58px;font-size:18px}
+.order-steps{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:-4px 0 14px;font-size:13px;color:var(--ink2);font-weight:600}
+.order-steps span{display:inline-flex;align-items:center;gap:5px;background:var(--buy-soft);color:#14532d;border-radius:999px;padding:4px 10px}
+.order-steps .i{width:14px;height:14px}
 </style>
 </head>
 <body>
@@ -278,7 +289,6 @@ table.spec tr:nth-child(odd) td{background:#fafbfc}
     </a>
     <label class="search"><svg class="i"><use href="#i-search"/></svg><input type="search" placeholder="قلّب على منتج…" aria-label="بحث" id="q"></label>
     <div class="act">
-      <a class="icbtn wa" id="hdWa" href="#" target="_blank" rel="noopener" aria-label="واتساب"><svg class="i"><use href="#i-wa"/></svg></a>
       <a class="icbtn" href="#order" aria-label="الطلب"><svg class="i"><use href="#i-bag"/></svg></a>
     </div>
   </div>
@@ -319,7 +329,6 @@ table.spec tr:nth-child(odd) td{background:#fafbfc}
       <div class="offers" id="offers" role="radiogroup" aria-label="اختر العرض"></div>
       <div class="cta-row">
         <a class="btn btn-buy w100" href="#order" id="ctaMain"><svg class="i"><use href="#i-bag"/></svg> اطلب دابا — الدفع عند الاستلام</a>
-        <a class="btn btn-wa w100" id="ctaWa" href="#" target="_blank" rel="noopener"><svg class="i"><use href="#i-wa"/></svg> اطلب عبر واتساب</a>
       </div>
       <div class="trust">
         <div><svg class="i"><use href="#i-cash"/></svg>الدفع عند الاستلام</div>
@@ -331,29 +340,9 @@ table.spec tr:nth-child(odd) td{background:#fafbfc}
     </div>
   </section>
 
-  <section class="sec">
-    <div class="sec-h rv"><h2>علاش غادي يعجبك؟</h2></div>
-    <div class="feats"><div class="feat rv"><div class="ic"><svg class="i"><use href="#i-thermo"/></svg></div><b>هوا سخون</b><p>كيدفي البيت فالشتا.</p></div><div class="feat rv"><div class="ic"><svg class="i"><use href="#i-wifi"/></svg></div><b>تيليكوموند</b><p>تحكم فيه من بلاصتك.</p></div><div class="feat rv"><div class="ic"><svg class="i"><use href="#i-clock"/></svg></div><b>مؤقت</b><p>حدد امتى يطفى بوحدو.</p></div><div class="feat rv"><div class="ic"><svg class="i"><use href="#i-home"/></svg></div><b>فالحيط</b><p>ما كياخدش البلاصة فالأرض.</p></div></div>
-  </section>
-
-  <section class="sec">
-    <div class="sec-h rv"><h2>فين تستعملو</h2></div>
-    <div class="mosaic n4" id="mosaic"><figure data-i="0" class="rv"><div class="ph"><img src="../media/cx-room.webp" alt="الصالون ولا المكتب" loading="lazy" width="1000" height="1000"></div><figcaption><svg class="i"><use href="#i-check"/></svg><span>الصالون ولا المكتب</span></figcaption></figure><figure data-i="1" class="rv"><div class="ph"><img src="../media/cx-remote.webp" alt="بالتيليكوموند" loading="lazy" width="1000" height="1000"></div><figcaption><svg class="i"><use href="#i-check"/></svg><span>بالتيليكوموند</span></figcaption></figure><figure data-i="2" class="rv"><div class="ph"><img src="../media/cx-panel.webp" alt="شاشة رقمية ومؤقت" loading="lazy" width="1000" height="1000"></div><figcaption><svg class="i"><use href="#i-check"/></svg><span>شاشة رقمية ومؤقت</span></figcaption></figure><figure data-i="3" class="rv"><div class="ph"><img src="../media/cx-hero.webp" alt="بيت النعاس" loading="lazy" width="1000" height="1000"></div><figcaption><svg class="i"><use href="#i-check"/></svg><span>بيت النعاس</span></figcaption></figure></div>
-  </section>
-
-  <section class="sec">
-    <div class="sec-h rv"><h2>كيفاش كيتركب؟</h2></div>
-    <div class="steps"><div class="step rv"><span class="n">1</span><div><b>ثبت الحامل فالحيط</b><p>بالبراغي اللي كيجيو معاه.</p></div></div><div class="step rv"><span class="n">2</span><div><b>علّق الجهاز</b><p>ووصلو بالضو.</p></div></div><div class="step rv"><span class="n">3</span><div><b>شعلو بالتيليكوموند</b><p>ختار سخون ولا هوا عادي.</p></div></div></div>
-  </section>
-
-  <section class="sec two">
-    <div class="card pad rv"><div class="sec-h"><h2>شنو كاين فالعلبة</h2></div><ul class="box-list"><li><svg class="i"><use href="#i-thermo"/></svg>السخان الحائطي<span class="q">×1</span></li><li><svg class="i"><use href="#i-wifi"/></svg>تيليكوموند<span class="q">×1</span></li><li><svg class="i"><use href="#i-check"/></svg>أدوات التركيب<span class="q">×1</span></li></ul></div>
-    <div class="card pad rv"><div class="sec-h"><h2>المواصفات</h2></div><table class="spec"><tr><td>الوظائف</td><td>هوا سخون + هوا عادي (مروحة)</td></tr><tr><td>التحكم</td><td>تيليكوموند + أزرار باللمس</td></tr><tr><td>الشاشة</td><td>رقمية</td></tr><tr><td>المؤقت</td><td>موجود</td></tr><tr><td>التركيب</td><td>فالحيط</td></tr></table></div>
-  </section>
-
-
-  <section class="sec" id="order">
-    <div class="sec-h rv"><h2>عمّر المعلومات ديالك — والدفع عند الاستلام</h2></div>
+  <section class="sec order-sec" id="order">
+    <div class="sec-h"><h2>اطلب دابا — الدفع عند الاستلام</h2></div>
+    <div class="order-steps"><span><svg class="i"><use href="#i-check"/></svg>عمّر 4 معلومات</span><span><svg class="i"><use href="#i-phone"/></svg>كنتصلو بيك نأكدو</span><span><svg class="i"><use href="#i-cash"/></svg>كتخلص ملي توصلك</span></div>
     <div class="order">
       <form class="card pad" id="form" novalidate>
         <div class="f"><label for="fname">الاسم الكامل</label><div class="in"><svg class="i"><use href="#i-user"/></svg><input id="fname" name="name" autocomplete="name" required placeholder="مثال: فاطمة الزهراء"></div><div class="err"><svg class="i"><use href="#i-alert"/></svg><span>كتب سميتك عافاك</span></div></div>
@@ -380,6 +369,28 @@ table.spec tr:nth-child(odd) td{background:#fafbfc}
       </aside>
     </div>
   </section>
+
+  <section class="sec">
+    <div class="sec-h rv"><h2>علاش غادي يعجبك؟</h2></div>
+    <div class="feats"><div class="feat rv"><div class="ic"><svg class="i"><use href="#i-thermo"/></svg></div><b>هوا سخون</b><p>كيدفي البيت فالشتا.</p></div><div class="feat rv"><div class="ic"><svg class="i"><use href="#i-wifi"/></svg></div><b>تيليكوموند</b><p>تحكم فيه من بلاصتك.</p></div><div class="feat rv"><div class="ic"><svg class="i"><use href="#i-clock"/></svg></div><b>مؤقت</b><p>حدد امتى يطفى بوحدو.</p></div><div class="feat rv"><div class="ic"><svg class="i"><use href="#i-home"/></svg></div><b>فالحيط</b><p>ما كياخدش البلاصة فالأرض.</p></div></div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-h rv"><h2>فين تستعملو</h2></div>
+    <div class="mosaic n4" id="mosaic"><figure data-i="0" class="rv"><div class="ph"><img src="../media/cx-room.webp" alt="الصالون ولا المكتب" loading="lazy" width="1000" height="1000"></div><figcaption><svg class="i"><use href="#i-check"/></svg><span>الصالون ولا المكتب</span></figcaption></figure><figure data-i="1" class="rv"><div class="ph"><img src="../media/cx-remote.webp" alt="بالتيليكوموند" loading="lazy" width="1000" height="1000"></div><figcaption><svg class="i"><use href="#i-check"/></svg><span>بالتيليكوموند</span></figcaption></figure><figure data-i="2" class="rv"><div class="ph"><img src="../media/cx-panel.webp" alt="شاشة رقمية ومؤقت" loading="lazy" width="1000" height="1000"></div><figcaption><svg class="i"><use href="#i-check"/></svg><span>شاشة رقمية ومؤقت</span></figcaption></figure><figure data-i="3" class="rv"><div class="ph"><img src="../media/cx-hero.webp" alt="بيت النعاس" loading="lazy" width="1000" height="1000"></div><figcaption><svg class="i"><use href="#i-check"/></svg><span>بيت النعاس</span></figcaption></figure></div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-h rv"><h2>كيفاش كيتركب؟</h2></div>
+    <div class="steps"><div class="step rv"><span class="n">1</span><div><b>ثبت الحامل فالحيط</b><p>بالبراغي اللي كيجيو معاه.</p></div></div><div class="step rv"><span class="n">2</span><div><b>علّق الجهاز</b><p>ووصلو بالضو.</p></div></div><div class="step rv"><span class="n">3</span><div><b>شعلو بالتيليكوموند</b><p>ختار سخون ولا هوا عادي.</p></div></div></div>
+  </section>
+
+  <section class="sec two">
+    <div class="card pad rv"><div class="sec-h"><h2>شنو كاين فالعلبة</h2></div><ul class="box-list"><li><svg class="i"><use href="#i-thermo"/></svg>السخان الحائطي<span class="q">×1</span></li><li><svg class="i"><use href="#i-wifi"/></svg>تيليكوموند<span class="q">×1</span></li><li><svg class="i"><use href="#i-check"/></svg>أدوات التركيب<span class="q">×1</span></li></ul></div>
+    <div class="card pad rv"><div class="sec-h"><h2>المواصفات</h2></div><table class="spec"><tr><td>الوظائف</td><td>هوا سخون + هوا عادي (مروحة)</td></tr><tr><td>التحكم</td><td>تيليكوموند + أزرار باللمس</td></tr><tr><td>الشاشة</td><td>رقمية</td></tr><tr><td>المؤقت</td><td>موجود</td></tr><tr><td>التركيب</td><td>فالحيط</td></tr></table></div>
+  </section>
+
+
 
   <section class="sec faq">
     <div class="sec-h rv"><h2>أسئلة كتتعاود</h2></div>
@@ -444,8 +455,6 @@ table.spec tr:nth-child(odd) td{background:#fafbfc}
   </div>
 </footer>
 
-<a class="fab-wa" id="fabWa" href="#" target="_blank" rel="noopener" aria-label="راسلنا فواتساب"><svg class="i"><use href="#i-wa"/></svg></a>
-
 <div class="sbar" id="sbar">
   <div class="pp"><b id="sbPrice">199 درهم</b><small>توصيل مجاني</small></div>
   <a class="btn btn-buy" href="#order"><svg class="i"><use href="#i-bag"/></svg> اطلب دابا</a>
@@ -464,8 +473,7 @@ table.spec tr:nth-child(odd) td{background:#fafbfc}
     <h3 id="mT">توصلنا بالطلب ديالك!</h3>
     <p>شكراً ليك. غادي نتصلو بيك قريباً فالرقم اللي عطيتينا باش نأكدو الطلب.</p>
     <div class="recap" id="mRecap"></div>
-    <a class="btn btn-wa w100" id="mWa" href="#" target="_blank" rel="noopener"><svg class="i"><use href="#i-wa"/></svg> بغيت نأكد دابا فواتساب</a>
-    <button class="btn btn-ghost w100" style="margin-top:8px" id="mClose">رجوع للمتجر</button>
+    <button class="btn btn-buy w100" id="mClose">تمام</button>
   </div>
 </div>
 
@@ -488,14 +496,14 @@ const track = (ev, data) => { try { if (window.fbq) fbq("track", ev, data); } ca
 
 /* Meta Pixel (only when an ID is set) */
 if (CONFIG.pixelId){
-  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;var L=function(){s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)};b.readyState=='complete'?setTimeout(L,1500):f.addEventListener('load',function(){setTimeout(L,1500)})}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
   fbq("init", CONFIG.pixelId); fbq("track", "PageView");
   track("ViewContent", {content_name: CONFIG.product, value: CONFIG.unit, currency: "MAD"});
 }
 
 /* contact links */
 const waGeneral = () => wa(`السلام عليكم، بغيت نطلب ${CONFIG.product}.`);
-["#hdWa","#fabWa","#ftWa"].forEach(s => $(s).href = waGeneral());
+["#ftWa"].forEach(s => { const el = $(s); if (el) el.href = waGeneral(); });
 $("#ftPhone").href = `tel:${CONFIG.phone}`; $("#ftPhone span").textContent = CONFIG.phone.replace(/(\d{2})(?=\d)/g, "$1 ");
 if (CONFIG.email){ const m = $("#ftMail"); m.hidden = false; m.href = `mailto:${CONFIG.email}`; m.querySelector("span").textContent = CONFIG.email; }
 $("#yr").textContent = new Date().getFullYear();
@@ -503,7 +511,7 @@ $("#cities").innerHTML = CITIES.map(c => `<option value="${c}">`).join("");
 
 /* ================= gallery ================= */
 const slides = $("#slides"), thumbs = $("#thumbs");
-slides.innerHTML = IMGS.map((s, i) => `<img src="${s}" alt="${CONFIG.product} — صورة ${i+1}" ${i ? 'loading="lazy"' : 'fetchpriority="high"'} width="836" height="836" data-i="${i}">`).join("");
+slides.innerHTML = IMGS.map((s, i) => `<img src="${s}" alt="${CONFIG.product} — صورة ${i+1}" ${i ? 'loading="lazy" decoding="async"' : 'fetchpriority="high"'} width="836" height="836" data-i="${i}">`).join("");
 $("#dots").innerHTML = IMGS.map(() => "<i></i>").join("");
 thumbs.innerHTML = IMGS.map((s, i) => `<button type="button" data-i="${i}" aria-label="صورة ${i+1}"><img src="${s}" alt="" loading="lazy"></button>`).join("");
 let gi = 0;
@@ -541,6 +549,7 @@ $("#mosaic") && $("#mosaic").addEventListener("click", e => { const f = e.target
 /* ================= offers / qty / price ================= */
 let qty = 1;
 const priceFor = q => { const d = Math.floor(q / 2), s = q % 2; return d * CONFIG.offers[1].price + s * CONFIG.offers[0].price; };
+const SUBMIT_HTML = () => `<svg class="i"><use href="#i-check"/></svg> <span>تأكيد الطلب</span> <span class="tp">— ${fmt(priceFor(qty))}</span>`;
 const offersEl = $("#offers");
 offersEl.innerHTML = CONFIG.offers.map((o, k) => `
   <button type="button" class="offer" role="radio" data-q="${o.qty}" aria-checked="false">
@@ -557,9 +566,8 @@ function setQty(q){
   $$(".offer").forEach(b => { const on = +b.dataset.q === qty; b.classList.toggle("on", on); b.setAttribute("aria-checked", on); });
   $("#pPrice").textContent = tot; $("#pPer").textContent = qty === 1 ? "للقطعة الواحدة" : `${qty} قطع — ${Math.round(tot/qty)} درهم للقطعة`;
   $("#qOut").textContent = qty; $("#sumQ").textContent = `الكمية: ${qty}`;
-  $("#sumSub").textContent = fmt(qty * CONFIG.unit); $("#sumTot").textContent = fmt(tot); $("#sbPrice").textContent = fmt(tot);
+  $("#sumSub").textContent = fmt(qty * CONFIG.unit); $("#sumTot").textContent = fmt(tot); if (!$("#submit").disabled) $("#submit").innerHTML = SUBMIT_HTML(); $("#sbPrice").textContent = fmt(tot);
   $("#sumSaveRow").style.display = save > 0 ? "" : "none"; $("#sumSave").textContent = `${save} درهم`;
-  $("#ctaWa").href = wa(`السلام عليكم، بغيت نطلب ${CONFIG.product} × ${qty} بـ ${fmt(tot)}.`);
 }
 $("#qMinus").onclick = () => setQty(qty - 1);
 $("#qPlus").onclick = () => setQty(qty + 1);
@@ -598,12 +606,11 @@ form.addEventListener("submit", async e => {
     sent = true;
   } catch(err){ sent = false; }
   const msg = `طلب جديد — ${CONFIG.product}\nالكمية: ${qty}\nالمجموع: ${fmt(total)}\n\nالاسم: ${d.name}\nالهاتف: ${d.phone}\nالمدينة: ${d.city}\nالعنوان: ${d.address}`;
-  $("#mWa").href = wa(msg);
   $("#mRecap").innerHTML = `<b>${CONFIG.product} × ${qty}</b><br>المجموع: <b style="color:var(--price)">${fmt(total)}</b> — توصيل مجاني<br>${d.city}`;
-  if (!sent){ $("#mT").textContent = "كمّل الطلب فواتساب"; $(".modal p").textContent = "وقع مشكل فالاتصال. ضغط على الزر باش تصيفط لينا الطلب فواتساب."; }
+  if (!sent){ btn.disabled = false; btn.innerHTML = SUBMIT_HTML(); toast("وقع مشكل فالاتصال، عاود ضغط على تأكيد الطلب"); return; }
   $("#modal").classList.add("on"); confetti();
   track("Purchase", {value: total, currency: "MAD", num_items: qty});
-  btn.disabled = false; btn.innerHTML = `<svg class="i"><use href="#i-check"/></svg> <span>تأكيد الطلب</span>`;
+  btn.disabled = false; btn.innerHTML = SUBMIT_HTML();
   if (sent) form.reset();
 });
 $("#mClose").onclick = () => $("#modal").classList.remove("on");

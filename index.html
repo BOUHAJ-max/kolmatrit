@@ -155,7 +155,6 @@
     <div class="cp"><span>© <span id="yr">2026</span> Kolmatrit — جميع الحقوق محفوظة</span><span>المغرب</span></div>
   </div>
 </footer>
-<a class="fab-wa" id="fabWa" href="#" target="_blank" rel="noopener" aria-label="واتساب" style="bottom:24px"><svg class="i"><use href="#i-wa"/></svg></a>
 
 <script src="assets/catalog.js"></script>
 <script>
@@ -183,7 +182,7 @@ const HERO = {
 };
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const waG = `https://wa.me/${STORE.whatsapp}?text=${encodeURIComponent("السلام عليكم، عندي سؤال على منتج فالمتجر.")}`;
-["#hdWa","#fabWa","#ftWa"].forEach(s => $(s).href = waG);
+["#hdWa","#ftWa"].forEach(s => { const el = $(s); if (el) el.href = waG; });
 $("#ftPhone").href = `tel:${STORE.phone}`; $("#ftPhone span").textContent = STORE.phone.replace(/(\d{2})(?=\d)/g, "$1 ");
 $("#yr").textContent = new Date().getFullYear();
 
@@ -221,7 +220,7 @@ $$(".rv").forEach(el => io.observe(el));
 </script>
 <script>
 /* Meta Pixel — store */
-!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;var L=function(){s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)};b.readyState=='complete'?setTimeout(L,1500):f.addEventListener('load',function(){setTimeout(L,1500)})}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
 fbq('init','1143718545031365');fbq('track','PageView');
 </script>
 </body>

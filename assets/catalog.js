@@ -134,6 +134,15 @@ window.CATALOG = [
   "price2": 749,
   "cat": "winter",
   "badge": "جوج بـ 749"
+ },
+ {
+  "slug": "robinet-chauffant",
+  "name": "روبيني كيسخن الماء فثواني مع شاشة الحرارة",
+  "img": "wf-hero",
+  "price": 299,
+  "price2": 549,
+  "cat": "winter",
+  "badge": "جوج بـ 549"
  }
 ];
 window.CATS = [["kitchen", "المطبخ"], ["home", "الدار والتنظيم"], ["comfort", "الراحة والصحة"], ["kids", "هدايا ودراري"], ["tech", "إلكترونيات"], ["winter", "الشتا والمطر"]];

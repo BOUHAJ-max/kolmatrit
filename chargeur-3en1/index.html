@@ -578,7 +578,9 @@ function setQty(q){
 $("#qMinus").onclick = () => setQty(qty - 1);
 $("#qPlus").onclick = () => setQty(qty + 1);
 setQty(1);
-$("#ctaMain").addEventListener("click", () => track("InitiateCheckout", {value: priceFor(qty), currency: "MAD"}));
+/* InitiateCheckout only when the visitor starts filling the form (real intent) */
+let icSent = false;
+["fname","fphone","fcity","faddr"].forEach(id => $("#" + id).addEventListener("input", () => { if (icSent) return; icSent = true; track("InitiateCheckout", {value: priceFor(qty), currency: "MAD", content_name: CONFIG.product}); }, {passive: true}));
 
 /* store teaser (catalog in ../assets/catalog.js) */
 const others = (window.CATALOG || []).filter(p => p.slug !== CONFIG.slug).slice(0, 4);
@@ -635,7 +637,7 @@ const sbar = $("#sbar"), orderSec = $("#order");
 const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); } }), {threshold: .12});
 $$(".rv").forEach(el => io.observe(el));
 sbar.classList.add("on");
-sbar.querySelector(".btn").addEventListener("click", e => { e.preventDefault(); orderSec.scrollIntoView({behavior: "smooth", block: "start"}); const f = ["fname","fphone","fcity","faddr"].map(id => $("#" + id)).find(el => !el.value.trim()); setTimeout(() => (f || $("#submit")).focus({preventScroll: true}), 450); track("InitiateCheckout", {value: priceFor(qty), currency: "MAD"}); });
+sbar.querySelector(".btn").addEventListener("click", e => { e.preventDefault(); orderSec.scrollIntoView({behavior: "smooth", block: "start"}); const f = ["fname","fphone","fcity","faddr"].map(id => $("#" + id)).find(el => !el.value.trim()); setTimeout(() => (f || $("#submit")).focus({preventScroll: true}), 450); });
 $("#q").addEventListener("keydown", e => { if (e.key === "Enter") location.href = "../"; });
 </script>
 </body>

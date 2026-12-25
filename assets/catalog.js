@@ -2,7 +2,7 @@
 window.CATALOG = [
  {
   "slug": "aspirateur-acariens",
-  "name": "مكنسة الفراش والزرابي العميقة",
+  "name": "مكنسة العث بالأشعة فوق البنفسجية UV",
   "img": "mt-hero",
   "price": 249,
   "price2": 449,

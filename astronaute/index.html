@@ -588,9 +588,11 @@ $("#more").innerHTML = others.map(p => `<a class="pc" href="../${p.slug}/"><div 
 
 /* ================= form ================= */
 const form = $("#form");
+/* phone: accept Arabic/Persian digits, spaces, dots, dashes, brackets, +212 / 00212 / 212 */
+const normPhone = v => String(v).replace(/[\u0660-\u0669]/g, d => d.charCodeAt(0) - 0x0660).replace(/[\u06F0-\u06F9]/g, d => d.charCodeAt(0) - 0x06F0).replace(/[^\d+]/g, "").replace(/^(\+212|00212|212)/, "0");
 const rules = {
   fname: v => v.trim().length >= 3,
-  fphone: v => /^0[5-7]\d{8}$/.test(v.replace(/[\s.-]/g, "").replace(/^(\+212|00212|212)/, "0")),
+  fphone: v => /^0[5-7]\d{8}$/.test(normPhone(v)),
   fcity: v => v.trim().length >= 2,
   faddr: v => v.trim().length >= 4
 };
@@ -605,7 +607,7 @@ form.addEventListener("submit", async e => {
   if ($("#fweb").value) return; // bot
   const btn = $("#submit"); if (btn.disabled) return;
   btn.disabled = true; btn.innerHTML = `<span class="spin"></span> كنسجلو الطلب…`;
-  const phone = $("#fphone").value.replace(/[\s.-]/g, "").replace(/^(\+212|00212|212)/, "0");
+  const phone = normPhone($("#fphone").value);
   const total = priceFor(qty);
   /* repeat submit of the same order within 30 min: no second Purchase (browser or server) */
   const dupKey = "kp_" + phone + "_" + CONFIG.sku;

@@ -233,6 +233,7 @@ table.spec tr:nth-child(odd) td{background:#fafbfc}
 body{padding-bottom:calc(78px + env(safe-area-inset-bottom))}
 @media(min-width:960px){.sbar{display:flex!important;justify-content:center}.sbar .pp{min-width:140px}.sbar .btn{flex:0 1 420px}}
 .toast{bottom:calc(92px + env(safe-area-inset-bottom))!important}
+.btn-wa{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:12px;padding:13px 14px;border-radius:14px;border:2px solid #25D366;color:#128C4A;background:#f0fdf4;font-weight:700;text-decoration:none;font-size:15px}.btn-wa .i{width:22px;height:22px;color:#25D366}.btn-wa:active{transform:scale(.98)}
 </style>
 </head>
 <body>
@@ -360,6 +361,7 @@ body{padding-bottom:calc(78px + env(safe-area-inset-bottom))}
         <input class="hp" tabindex="-1" autocomplete="off" name="website" id="fweb" aria-hidden="true">
         <button class="btn btn-buy w100" id="submit" type="submit"><svg class="i"><use href="#i-check"/></svg> <span>تأكيد الطلب</span></button>
         <div class="secure"><svg class="i"><use href="#i-lock"/></svg> معلوماتك كتستعمل غير باش نوصلو ليك الطلب</div>
+        <a class="btn-wa w100" id="formWa" href="#" target="_blank" rel="noopener"><svg class="i"><use href="#f-wa"/></svg> <span>ما عرفتيش تعمّر؟ طلب عبر واتساب</span></a>
       </form>
       <aside class="card pad summary rv">
         <div class="sec-h"><h2>ملخص الطلب</h2></div>
@@ -510,6 +512,7 @@ if (CONFIG.pixelId){
 /* contact links */
 const waGeneral = () => wa(`السلام عليكم، بغيت نطلب ${CONFIG.product}.`);
 ["#ftWa"].forEach(s => { const el = $(s); if (el) el.href = waGeneral(); });
+{ const fw = $("#formWa"); if (fw){ fw.href = waGeneral(); fw.addEventListener("click", () => { try { track("Contact", {content_name: CONFIG.product}); } catch(e){} }); } }
 $("#ftPhone").href = `tel:${CONFIG.phone}`; $("#ftPhone span").textContent = CONFIG.phone.replace(/(\d{2})(?=\d)/g, "$1 ");
 if (CONFIG.email){ const m = $("#ftMail"); m.hidden = false; m.href = `mailto:${CONFIG.email}`; m.querySelector("span").textContent = CONFIG.email; }
 $("#yr").textContent = new Date().getFullYear();
